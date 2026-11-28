@@ -77,11 +77,36 @@ A classe `paper-texture` sobrepõe dois padrões CSS de baixa opacidade ao fundo
 </section>
 ```
 
+## Componentes
+
+| Componente       | Responsabilidade e propriedades                                                                                                                                                                                    |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Button`         | Ações com as propriedades nativas de `button`, incluindo `disabled` e `type` (`button` por padrão). Aceita `variant` (`primary`, `secondary`, `ghost`), `size` (`sm`, `md`, `lg`), `leadingIcon` e `trailingIcon`. |
+| `ButtonLink`     | Navegação com os mesmos tamanhos e variantes de `Button`. Aceita `href` e os atributos de âncora, como `target` e `rel`.                                                                                           |
+| `TextLink`       | Navegação textual sublinhada, com `href`, atributos de âncora e `icon` opcional.                                                                                                                                   |
+| `Container`      | Centraliza `children` com `max-w-content` e `px-gutter`. Renderiza um `div` por padrão e aceita `as="main"` para o conteúdo principal.                                                                             |
+| `SectionHeading` | Compõe `title`, `label` monoespaçada e `description`. Aceita `level` de 1 a 6 (2 por padrão) e `id` no título.                                                                                                     |
+| `Badge`          | Identificador visual sem interação. Aceita `variant` (`default`, `outline`, `accent`).                                                                                                                             |
+| `Divider`        | Separador temático com `variant="simple"` ou `variant="editorial"`. Use `decorative` quando a linha for apenas visual.                                                                                             |
+
+Use `className` para compor espaçamento e posicionamento. Links internos usam caminhos relativos ou fragmentos para navegar via `next/link`. URLs absolutas e downloads usam âncoras nativas. Com `target="_blank"`, o padrão de `rel` é `noopener noreferrer`.
+
+Use botões para ações e links para destinos. Dê um nome acessível a um botão que contenha apenas ícone, por exemplo com `aria-label`. Os slots para ícones são decorativos. Escolha o nível do título pela hierarquia do documento. Mantenha manipuladores de eventos em componentes cliente quando a ação precisar de JavaScript.
+
 ```tsx
-<button
-  type="button"
-  className="min-h-11 rounded-paper bg-primary px-4 py-2 text-on-primary hover:bg-primary-hover motion-safe:transition-colors"
->
-  Abrir arquivo
-</button>
+<Container as="main" className="py-section">
+  <SectionHeading
+    level={1}
+    title="Projetos"
+    label="Arquivo"
+    description="Experimentos em computação."
+  />
+  <Badge variant="outline">TypeScript</Badge>
+  <Divider decorative variant="editorial" className="my-6" />
+  <Button type="submit">Salvar</Button>
+  <ButtonLink href="/projetos" variant="secondary">
+    Ver projetos
+  </ButtonLink>
+  <TextLink href="https://nextjs.org/docs">Documentação do Next.js</TextLink>
+</Container>
 ```
