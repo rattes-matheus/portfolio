@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfólio de Matheus Rattes
 
-## Getting Started
+Portfólio pessoal em desenvolvimento incremental. A página inicial apresenta o projeto em português. A identidade visual planejada tem inspiração editorial retrô e referências à computação.
 
-First, run the development server:
+## Tecnologias
+
+- Next.js com App Router, React e TypeScript em modo estrito
+- Tailwind CSS para estilos e pnpm para gerenciar dependências
+- Motion, Lucide React e next-themes para etapas futuras
+- ESLint e Prettier para análise estática e formatação
+
+## Instalação e execução
+
+Use uma versão do Node.js compatível com a versão do Next.js instalada e a versão do pnpm indicada em `package.json`.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Acesse [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Comando                  | Finalidade                             |
+| ------------------------ | -------------------------------------- |
+| `pnpm dev`               | Inicia o servidor de desenvolvimento.  |
+| `pnpm build`             | Gera o build de produção.              |
+| `pnpm start`             | Serve o build de produção já gerado.   |
+| `pnpm lint`              | Executa o ESLint.                      |
+| `pnpm format`            | Formata os arquivos com Prettier.      |
+| `pnpm format:check`      | Verifica a formatação dos arquivos.    |
+| `pnpm exec tsc --noEmit` | Verifica os tipos sem emitir arquivos. |
 
-## Learn More
+## Arquitetura
 
-To learn more about Next.js, take a look at the following resources:
+| Caminho                  | Responsabilidade                             |
+| ------------------------ | -------------------------------------------- |
+| `app/`                   | Rotas, layouts, metadados e estilos globais. |
+| `components/layout/`     | Componentes estruturais.                     |
+| `components/sections/`   | Seções das páginas.                          |
+| `components/ui/`         | Componentes reutilizáveis de interface.      |
+| `components/decorative/` | Elementos gráficos e decorativos.            |
+| `components/providers/`  | Providers globais.                           |
+| `data/`                  | Conteúdo estático e dados tipados.           |
+| `lib/`                   | Funções auxiliares.                          |
+| `public/images/`         | Imagens estáticas.                           |
+| `public/icons/`          | Ícones e outros recursos gráficos estáticos. |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Adicione diretórios e arquivos conforme surgirem usos concretos.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Convenções
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Use kebab-case nos arquivos e PascalCase nos componentes React. Siga as convenções do App Router para arquivos de rota.
+- Use Server Components por padrão e reserve Client Components para interatividade ou APIs do navegador.
+- Escreva HTML semântico e comece pelo layout para telas pequenas.
+- Consulte o `AGENTS.md` e a documentação local em `node_modules/next/dist/docs/` antes de alterar o comportamento do Next.js.
