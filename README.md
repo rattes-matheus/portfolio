@@ -1,12 +1,14 @@
 # Portfólio de Matheus Rattes
 
-Portfólio pessoal em desenvolvimento incremental. A página inicial apresenta o projeto em português. A identidade visual planejada tem inspiração editorial retrô e referências à computação.
+Portfólio pessoal em desenvolvimento incremental. A página inicial apresenta uma demonstração provisória dos temas claro e escuro, com um seletor para aplicar o tema claro, escuro ou acompanhar o sistema. A identidade visual planejada tem inspiração editorial retrô e referências à computação.
+
+Consulte o [design system](docs/design-system.md) para conhecer os tokens, a escala tipográfica e os padrões responsivos.
 
 ## Tecnologias
 
 - Next.js com App Router, React e TypeScript em modo estrito
 - Tailwind CSS para estilos e pnpm para gerenciar dependências
-- Motion, Lucide React e next-themes para etapas futuras
+- next-themes para seleção e persistência do tema, Lucide React para ícones e Motion para etapas futuras
 - ESLint e Prettier para análise estática e formatação
 
 ## Instalação e execução

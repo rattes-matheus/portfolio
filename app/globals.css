@@ -1,6 +1,120 @@
 @import "tailwindcss";
 
 @theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-secondary: var(--secondary);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-border: var(--border);
+  --color-surface-hover: var(--surface-hover);
+  --color-focus: var(--focus);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-editorial: var(--font-bricolage);
+}
+
+@theme {
+  --text-display: clamp(2.5rem, 1.75rem + 3.75vw, 5rem);
+  --text-display--line-height: 1.05;
+  --text-display--font-weight: 800;
+  --text-heading: clamp(1.75rem, 1.4rem + 1.4vw, 2.75rem);
+  --text-heading--line-height: 1.15;
+  --text-heading--font-weight: 700;
+  --text-subheading: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --text-subheading--line-height: 1.25;
+  --text-subheading--font-weight: 600;
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
+  --text-caption: 0.875rem;
+  --text-caption--line-height: 1.5;
+
+  --spacing-gutter: clamp(1rem, 4vw, 3rem);
+  --spacing-section: clamp(2rem, 6vw, 4.5rem);
+  --spacing-panel: clamp(1rem, 3vw, 2rem);
+  --container-content: 72rem;
+  --container-reading: 62ch;
+  --radius-paper: 0.25rem;
+  --default-transition-duration: 150ms;
+}
+
+@layer base {
+  :root,
+  .light {
+    color-scheme: light;
+    --background: #f2e8d5;
+    --surface: #e4d5b9;
+    --foreground: #24251b;
+    --primary: #555b32;
+    --accent: #b9bf69;
+    --border: #b5a78c;
+    --secondary: #55513f;
+    --on-primary: #fff8e8;
+    --on-accent: #24251b;
+    --primary-hover: #444929;
+    --surface-hover: #dac9a9;
+    --focus: #555b32;
+    --paper-grain: rgb(61 43 19 / 6%);
+    --paper-shadow: rgb(36 37 27 / 12%);
+  }
+
+  .dark {
+    color-scheme: dark;
+    --background: #191b13;
+    --surface: #26291d;
+    --foreground: #ede3cf;
+    --primary: #929b50;
+    --accent: #c4cc78;
+    --border: #50533d;
+    --secondary: #bdb49e;
+    --on-primary: #191b13;
+    --on-accent: #191b13;
+    --primary-hover: #a5ae60;
+    --surface-hover: #323624;
+    --focus: #c4cc78;
+    --paper-grain: rgb(237 227 207 / 7%);
+    --paper-shadow: rgb(0 0 0 / 34%);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--on-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+}
+
+@utility shadow-paper {
+  box-shadow: 0 2px 6px var(--paper-shadow);
+}
+
+@utility paper-texture {
+  background-image:
+    radial-gradient(
+      circle at 1px 2px,
+      var(--paper-grain) 0.65px,
+      transparent 1px
+    ),
+    radial-gradient(
+      circle at 3px 1px,
+      var(--paper-grain) 0.55px,
+      transparent 1px
+    );
+  background-size:
+    7px 9px,
+    11px 13px;
 }

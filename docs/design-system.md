@@ -1,0 +1,87 @@
+# Design system
+
+A base visual usa superfícies de papel, tons verde-oliva, títulos em Bricolage Grotesque e detalhes monoespaçados. Os tokens são definidos em `app/globals.css` e compartilhados entre as duas amostras da página inicial.
+
+## Paleta e tokens semânticos
+
+| Token CSS         | Claro     | Escuro    | Aplicação                                 |
+| ----------------- | --------- | --------- | ----------------------------------------- |
+| `--background`    | `#F2E8D5` | `#191B13` | Fundo da página ou de uma amostra         |
+| `--surface`       | `#E4D5B9` | `#26291D` | Superfícies sobre o fundo                 |
+| `--foreground`    | `#24251B` | `#EDE3CF` | Texto principal sobre fundo ou superfície |
+| `--primary`       | `#555B32` | `#929B50` | Fundo de botões primários                 |
+| `--accent`        | `#B9BF69` | `#C4CC78` | Destaques e fundo da seleção de texto     |
+| `--border`        | `#B5A78C` | `#50533D` | Divisórias e contornos decorativos        |
+| `--secondary`     | `#55513F` | `#BDB49E` | Legendas e texto secundário               |
+| `--on-primary`    | `#FFF8E8` | `#191B13` | Texto sobre primária e seu hover          |
+| `--on-accent`     | `#24251B` | `#191B13` | Texto sobre destaque                      |
+| `--primary-hover` | `#444929` | `#A5AE60` | Hover de botões primários                 |
+| `--surface-hover` | `#DAC9A9` | `#323624` | Hover de controles em superfície          |
+| `--focus`         | `#555B32` | `#C4CC78` | Indicador de foco e contornos interativos |
+
+O tema claro é o padrão de `:root`. As classes `.light` e `.dark` redefinem os tokens dentro do seu escopo. As amostras da página inicial usam essas classes em regiões fixas para que as duas paletas continuem visíveis durante a troca de tema.
+
+O Tailwind CSS 4 expõe as cores com `@theme inline`, em utilitários como `bg-background`, `text-secondary` e `border-border`. Use as combinações da tabela para manter o contraste mínimo de 4,5:1 para texto comum. Use `border-focus` quando o contorno for necessário para identificar o controle. O foco de teclado usa um contorno de 2 px com afastamento de 3 px.
+
+## Tipografia
+
+| Família                      | Utilitário       | Uso                                   |
+| ---------------------------- | ---------------- | ------------------------------------- |
+| Bricolage Grotesque variável | `font-editorial` | Títulos e destaques editoriais        |
+| Geist                        | `font-sans`      | Texto corrido e interface             |
+| Geist Mono                   | `font-mono`      | Legendas, rótulos e detalhes técnicos |
+
+O layout carrega as famílias com `next/font` e expõe `--font-bricolage`, `--font-geist-sans` e `--font-geist-mono`.
+
+| Utilitário        | Tamanho                | Altura de linha |
+| ----------------- | ---------------------- | --------------- |
+| `text-display`    | 2,5–5 rem, fluido      | 1,05            |
+| `text-heading`    | 1,75–2,75 rem, fluido  | 1,15            |
+| `text-subheading` | 1,25–1,625 rem, fluido | 1,25            |
+| `text-body`       | 1 rem                  | 1,65            |
+| `text-caption`    | 0,875 rem              | 1,5             |
+
+Use os utilitários `text-display`, `text-heading` e `text-subheading` com `font-editorial`. Eles aplicam os pesos 800, 700 e 600, respectivamente. A hierarquia dos subtítulos é definida por peso e tamanho.
+
+## Temas
+
+O [ThemeProvider](../components/providers/theme-provider.tsx) envolve o conteúdo do layout raiz. O next-themes aplica a classe `light` ou `dark` no `html` com um script executado antes da pintura do conteúdo, restaura a preferência do navegador e desativa as transições durante a troca. O layout continua sendo um Server Component e a supressão de avisos de hidratação fica restrita ao `html`, cujos atributos são modificados pelo script.
+
+O [ThemeToggle](../components/ui/theme-toggle.tsx) usa um grupo de opções nativas. Use Tab para entrar no grupo e as setas para trocar a seleção. As opções Claro, Escuro e Sistema ocupam o mesmo espaço antes e depois da hidratação. Elas ficam disponíveis assim que a preferência pode ser lida.
+
+O modo Sistema é o padrão e acompanha mudanças em `prefers-color-scheme`. O next-themes persiste a escolha em `localStorage` pela chave `theme`. Ela é restaurada ao recarregar a página ou reabrir o mesmo navegador, desde que o perfil preserve o armazenamento do site.
+
+Para criar um componente compatível com os dois temas, use pares como `bg-surface text-foreground` e `bg-primary text-on-primary`. Reserve classes `.light` e `.dark` locais para amostras com tema fixo. Os utilitários semânticos acompanham o tema por CSS, inclusive em Server Components.
+
+## Espaçamentos e responsividade
+
+- `px-gutter` define margens internas laterais de 1 a 3 rem.
+- `py-section` e `mt-section` usam de 2 a 4,5 rem para separar seções.
+- `p-panel` usa de 1 a 2 rem para o preenchimento de superfícies.
+- `max-w-content` limita o conteúdo a 72 rem e `max-w-reading` limita parágrafos a 62 ch.
+- `rounded-paper` aplica raio de 0,25 rem e `shadow-paper` aplica uma sombra discreta dependente do tema.
+- Use o espaçamento padrão do Tailwind para distâncias locais e `motion-safe:transition-colors` para transições de cor de 150 ms que respeitam a preferência de movimento reduzido.
+
+Comece com uma coluna e margens fluidas desde 320 px. Na demonstração, a paleta passa de duas a três colunas a partir de `sm` (40 rem) e as amostras de tema aparecem lado a lado a partir de `lg` (64 rem). Os botões quebram linha quando necessário.
+
+## Textura de papel
+
+A classe `paper-texture` sobrepõe dois padrões CSS de baixa opacidade ao fundo do elemento. A variável `--paper-grain` controla a cor e a opacidade em cada tema. Use a classe em áreas de papel, combinada com `bg-background`. Superfícies lisas dentro de uma área texturizada podem usar `bg-surface`.
+
+## Exemplos
+
+```tsx
+<section className="bg-background paper-texture px-gutter py-section text-foreground">
+  <h2 className="font-editorial text-heading">Arquivo digital</h2>
+  <p className="max-w-reading text-body">Notas sobre computação.</p>
+</section>
+```
+
+```tsx
+<button
+  type="button"
+  className="min-h-11 rounded-paper bg-primary px-4 py-2 text-on-primary hover:bg-primary-hover motion-safe:transition-colors"
+>
+  Abrir arquivo
+</button>
+```
