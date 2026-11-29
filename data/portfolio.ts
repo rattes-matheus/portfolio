@@ -7,12 +7,12 @@ export const navigation: ReadonlyArray<{ label: string; href?: string }> = [
 ];
 
 export const introduction = {
-  label: "PORTFÓLIO PESSOAL — 2026",
+  label: "PORTFÓLIO PESSOAL",
   name: "Matheus Rattes",
-  subtitle: "Computação e soluções criativas.",
+  subtitle: "Computação, segurança e infraestrutura.",
   description:
-    "Tecnologia, pesquisa e desenvolvimento. Transformando ideias em projetos.",
-  projectsLabel: "Ver projetos",
+    "Formado pela UFCI-MG em Redes de Comptadores, curioso em entender como as coisas funcionam e em constante busca por aprender, construir e experimentar",
+  projectsLabel: "Conheça meu trabalho",
   githubUrl: "https://github.com/rattes-matheus",
   location: "Belo Horizonte, BR",
 };

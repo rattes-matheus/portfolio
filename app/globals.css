@@ -47,7 +47,7 @@
   :root,
   .light {
     color-scheme: light;
-    --background: #f2e8d5;
+    --background: #eaddc5;
     --surface: #e4d5b9;
     --foreground: #24251b;
     --primary: #555b32;
@@ -59,7 +59,7 @@
     --primary-hover: #444929;
     --surface-hover: #dac9a9;
     --focus: #555b32;
-    --paper-texture-opacity: 0.32;
+    --paper-texture-opacity: 0.9;
     --paper-shadow: rgb(36 37 27 / 12%);
   }
 
@@ -77,7 +77,7 @@
     --primary-hover: #a5ae60;
     --surface-hover: #323624;
     --focus: #c4cc78;
-    --paper-texture-opacity: 0.36;
+    --paper-texture-opacity: 0.3;
     --paper-shadow: rgb(0 0 0 / 34%);
   }
 

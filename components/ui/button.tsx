@@ -15,7 +15,7 @@ const hoverStyles = {
 const sizes = {
   sm: "px-3 py-1.5 text-caption",
   md: "px-4 py-2 text-body",
-  lg: "min-h-12 px-5 py-3 text-body",
+  lg: "min-h-14 px-8 py-4 text-lg",
 };
 
 export type ButtonAppearance = {

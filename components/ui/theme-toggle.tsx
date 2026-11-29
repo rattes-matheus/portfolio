@@ -29,7 +29,7 @@ export function ThemeToggle() {
     >
       <span
         aria-hidden="true"
-        className="relative isolate grid h-9 w-full grid-cols-2 place-items-center rounded-full border border-focus bg-primary text-on-primary shadow-paper"
+        className="relative isolate grid h-10 w-full grid-cols-2 gap-2 place-items-center rounded-full border border-focus bg-primary text-on-primary shadow-paper"
       >
         <span
           className={`absolute inset-s-0.5 -z-10 size-8 rounded-full bg-background motion-safe:transition-transform ${isDark ? "translate-x-[2.625rem]" : ""}`}
