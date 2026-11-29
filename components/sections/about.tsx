@@ -3,12 +3,19 @@ import Image from "next/image";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { NavigationLink } from "@/components/ui/navigation-link";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { about } from "@/data/portfolio";
 import styles from "./about.module.css";
 
 function JavaEditor() {
   return (
-    <figure className={styles.figure}>
+    <ScrollReveal
+      as="figure"
+      className={styles.figure}
+      direction="right"
+      delay={200}
+      distance={16}
+    >
       <div className={styles.stack}>
         <div className={styles.editor}>
           <div className={styles.editorBar}>
@@ -41,35 +48,61 @@ function JavaEditor() {
           </pre>
         </div>
       </div>
-
-    </figure>
+    </ScrollReveal>
   );
 }
 
 export function About({ className }: { className: string }) {
   return (
-    <Section id="sobre" aria-labelledby="sobre-titulo" 
+    <Section
+      id="sobre"
+      aria-labelledby="sobre-titulo"
       className={`${className} flex min-h-dvh items-center pt-28! pb-6!`}
     >
       <Container className="max-w-[120rem]!">
-        <div className={`paper-texture ${styles.panel}`}>
-          <header className={styles.chapter}>
+        <ScrollReveal
+          className={`paper-texture ${styles.panel}`}
+          duration={750}
+          threshold={0.05}
+        >
+          <ScrollReveal
+            as="header"
+            className={styles.chapter}
+            direction="fade"
+            delay={100}
+          >
             <span>SOBRE MIM</span>
-          </header>
+          </ScrollReveal>
           <div className={styles.content}>
             <div className={styles.intro}>
-              <h2 id="sobre-titulo" className={styles.title}>
+              <ScrollReveal
+                as="h2"
+                id="sobre-titulo"
+                className={styles.title}
+                delay={300}
+              >
                 Apaixonado por
                 <br />
                 <em>tecnologia</em>
                 <span className={styles.dot} aria-hidden="true" />
-              </h2>
+              </ScrollReveal>
               <div className={styles.description}>
-                {about.paragraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
+                {about.paragraphs.map((paragraph, index) => (
+                  <ScrollReveal
+                    as="p"
+                    key={paragraph}
+                    direction="fade"
+                    delay={400 + index * 100}
+                  >
+                    {paragraph}
+                  </ScrollReveal>
                 ))}
               </div>
-              <div className={styles.resume}>
+              <ScrollReveal
+                className={styles.resume}
+                direction="fade"
+                delay={400 + about.paragraphs.length * 100}
+              >
                 {about.resumeHref ? (
                   <NavigationLink href={about.resumeHref}>
                     Currículo <ArrowUpRight size={14} aria-hidden="true" />
@@ -77,11 +110,15 @@ export function About({ className }: { className: string }) {
                 ) : (
                   <span>Currículo em breve</span>
                 )}
-              </div>
+              </ScrollReveal>
             </div>
             <JavaEditor />
           </div>
-          <div className={styles.ornament} aria-hidden="true">
+          <ScrollReveal
+            className={styles.ornament}
+            aria-hidden="true"
+            delay={500 + about.paragraphs.length * 100}
+          >
             <Image
               src="/illustrations/tux.png"
               alt=""
@@ -90,8 +127,8 @@ export function About({ className }: { className: string }) {
               sizes="(max-width: 767px) 72px, 144px"
               className={styles.chip}
             />
-          </div>
-        </div>
+          </ScrollReveal>
+        </ScrollReveal>
       </Container>
     </Section>
   );

@@ -8,6 +8,7 @@ import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { Button } from "@/components/ui/button";
 import { ButtonLink } from "@/components/ui/button-link";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { introduction } from "@/data/portfolio";
 import { HeroPortrait } from "./hero-portrait";
 
@@ -23,7 +24,6 @@ export function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute top-[20%] left-[6%] hidden h-[50%] w-6 flex-col items-center gap-2 xl:flex"
       >
-        
         <div className="flex flex-1 flex-col items-center gap-1">
           {[0, 1, 2, 3, 4].map((segment) => (
             <span
@@ -37,16 +37,18 @@ export function Hero() {
             </span>
           ))}
         </div>
-        
       </div>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-[65%] bottom-8 hidden gap-x-24 font-mono text-base text-primary/80 xl:flex"
+        className="pointer-events-none absolute bottom-8 left-[65%] hidden gap-x-24 font-mono text-base text-primary/80 xl:flex"
       >
-        <span>01101101 01100001 01110100 01101000 01100101 01110101 01110011 01010010</span>
+        <span>
+          01101101 01100001 01110100 01101000 01100101 01110101 01110011
+          01010010
+        </span>
       </div>
       <Container className="grid max-w-7xl! gap-6 lg:grid-cols-2 lg:grid-rows-[1fr_auto_auto_1fr_auto] lg:gap-x-10 xl:gap-x-16">
-        <div className="min-w-0 lg:col-start-1 lg:row-start-2 lg:translate-x-[clamp(-9rem,calc((80rem-100vw)/2),0rem)]">
+        <ScrollReveal className="min-w-0 lg:col-start-1 lg:row-start-2 lg:translate-x-[clamp(-9rem,calc((80rem-100vw)/2),0rem)]">
           <p className="flex items-center gap-2 font-mono text-base text-secondary">
             <span aria-hidden="true" className="size-2 shrink-0 bg-primary" />
             {introduction.label}
@@ -61,15 +63,21 @@ export function Hero() {
           <p className="mt-5 max-w-[32ch] font-editorial text-heading font-normal italic">
             {introduction.subtitle}
           </p>
-        </div>
+        </ScrollReveal>
 
-        <div className="min-w-0 lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:translate-x-[clamp(0rem,calc((100vw-84rem)/2),6rem)] lg:self-center">
+        <ScrollReveal
+          delay={100}
+          className="min-w-0 lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:translate-x-[clamp(0rem,calc((100vw-84rem)/2),6rem)] lg:self-center"
+        >
           <HeroCollage>
             <HeroPortrait />
           </HeroCollage>
-        </div>
+        </ScrollReveal>
 
-        <div className="min-w-0 lg:col-start-1 lg:row-start-3 lg:translate-x-[clamp(-9rem,calc((80rem-100vw)/2),0rem)] min-[100rem]:w-[650px]">
+        <ScrollReveal
+          delay={200}
+          className="min-w-0 lg:col-start-1 lg:row-start-3 lg:translate-x-[clamp(-9rem,calc((80rem-100vw)/2),0rem)] min-[100rem]:w-[650px]"
+        >
           <p className="max-w-reading font-mono text-lg text-secondary">
             {introduction.description}
           </p>
@@ -91,11 +99,16 @@ export function Hero() {
           >
             Projetos em breve.
           </p>
-        </div>
+        </ScrollReveal>
 
-        <p className="flex items-center gap-2 font-mono text-caption text-secondary lg:col-start-2 lg:row-start-5 lg:translate-x-[clamp(0rem,calc((100vw-84rem)/2),6rem)] lg:justify-center">
+        <ScrollReveal
+          as="p"
+          direction="fade"
+          delay={300}
+          className="flex items-center gap-2 font-mono text-caption text-secondary lg:col-start-2 lg:row-start-5 lg:translate-x-[clamp(0rem,calc((100vw-84rem)/2),6rem)] lg:justify-center"
+        >
           <MapPin aria-hidden="true" size={16} /> {introduction.location}
-        </p>
+        </ScrollReveal>
       </Container>
     </Section>
   );

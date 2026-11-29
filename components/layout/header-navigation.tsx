@@ -14,7 +14,7 @@ export function HeaderNavigation() {
   const [activeSection, setActiveSection] = useState("inicio");
 
   useEffect(() => {
-    if (pathname !== "/") return;
+    if (pathname !== "/" || typeof IntersectionObserver === "undefined") return;
 
     const about = document.getElementById("sobre");
     if (!about) return;

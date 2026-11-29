@@ -5,19 +5,13 @@
   display: flex;
   flex-direction: column;
 
-  min-height: calc(
-    100dvh - var(--site-header-offset) - 3rem
-  );
+  min-height: calc(100dvh - var(--site-header-offset) - 3rem);
 
   padding: clamp(1rem, 2.2vw, 2rem) var(--panel-inset);
   border: 1px solid var(--border);
   border-radius: 1rem;
 
-  background-color: color-mix(
-    in srgb,
-    var(--surface) 65%,
-    var(--background)
-  );
+  background-color: color-mix(in srgb, var(--surface) 65%, var(--background));
 }
 
 .chapter {
@@ -42,7 +36,6 @@
   align-content: center;
   gap: 2rem;
   padding-block: clamp(1.5rem, 3.2vw, 2.75rem) 0.5rem;
-  animation: enter 400ms ease both;
 }
 
 .intro {
@@ -233,8 +226,6 @@
   transition: transform 220ms ease;
 }
 
-
-
 @media (min-width: 48rem) {
   .content {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.85fr);
@@ -293,15 +284,7 @@
   }
 }
 
-@keyframes enter {
-  from {
-    opacity: 0;
-    transform: translateY(0.35rem);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .content,
   .cursor {
     animation: none;
   }

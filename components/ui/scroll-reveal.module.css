@@ -1,0 +1,38 @@
+.reveal {
+  --reveal-offset: var(--reveal-distance);
+  --reveal-x: 0px;
+  --reveal-y: var(--reveal-offset);
+}
+
+.reveal[data-reveal-direction="right"] {
+  --reveal-x: calc(-1 * var(--reveal-offset));
+  --reveal-y: 0px;
+}
+
+.reveal[data-reveal-direction="fade"] {
+  --reveal-y: 0px;
+}
+
+@media (max-width: 47.99rem) {
+  .reveal {
+    --reveal-offset: calc(0.5 * var(--reveal-distance));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal[data-reveal-state="pending"]:not(:focus-within) {
+    opacity: 0;
+  }
+
+  .reveal[data-reveal-state="entering"]:not(:focus-within) {
+    animation: reveal var(--reveal-duration) cubic-bezier(0.22, 1, 0.36, 1)
+      var(--reveal-delay) backwards;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translate(var(--reveal-x), var(--reveal-y));
+  }
+}
