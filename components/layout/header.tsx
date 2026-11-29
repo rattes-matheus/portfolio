@@ -3,7 +3,11 @@ import { HeaderNavigation } from "./header-navigation";
 
 export function Header() {
   return (
-    <header className="mx-auto mt-3 grid w-full max-w-7xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center px-gutter sm:mt-5">
+    <header className="relative isolate mx-auto mt-3 grid w-full max-w-7xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center px-gutter sm:mt-5">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-gutter top-1/2 -z-10 hidden h-px bg-focus/35 lg:block"
+      />
       <HeaderNavigation />
       <div className="col-start-3 row-start-1 justify-self-end">
         <ThemeToggle />
