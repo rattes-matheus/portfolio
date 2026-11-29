@@ -35,7 +35,7 @@ export function buttonClassName({
     : `${variants[variant]} ${hoverStyles[variant]} active:bg-accent active:text-on-accent`;
 
   return [
-    "inline-flex min-h-11 min-w-11 max-w-full items-center justify-center gap-2 rounded-paper border text-center font-medium motion-safe:transition-colors",
+    "inline-flex min-h-11 min-w-11 max-w-full items-center justify-center gap-2 rounded-button border text-center font-medium motion-safe:transition-colors",
     sizes[size],
     appearance,
     className,

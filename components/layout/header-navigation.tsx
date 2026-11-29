@@ -31,8 +31,8 @@ export function HeaderNavigation() {
       <Button
         ref={trigger}
         size="sm"
-        variant="ghost"
-        className="col-start-2 row-start-1 justify-self-end lg:hidden"
+        variant="secondary"
+        className="col-start-2 row-start-1 rounded-full! shadow-paper lg:hidden"
         aria-label={open ? "Fechar menu" : "Abrir menu"}
         aria-expanded={open}
         aria-controls={id}
@@ -47,12 +47,12 @@ export function HeaderNavigation() {
       <nav
         id={id}
         aria-label="Navegação principal"
-        className={`col-span-full border-t border-border py-2 font-mono text-caption lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:block lg:justify-self-center lg:border-0 lg:py-0 ${open ? "block" : "hidden"}`}
+        className={`col-span-full row-start-2 mt-2 min-w-48 justify-self-center rounded-3xl border border-border bg-surface p-2.5 font-mono text-caption shadow-paper lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:mt-0 lg:block lg:rounded-full ${open ? "block" : "hidden"}`}
       >
-        <ul className="grid gap-1 lg:flex lg:items-center">
+        <ul className="grid gap-1 lg:flex lg:items-center lg:gap-2">
           {navigation.map(({ label, href }) => {
             const active = href === pathname;
-            const itemClass = "flex min-h-11 items-center rounded-paper px-3";
+            const itemClass = "flex min-h-11 items-center rounded-full px-4";
 
             return (
               <li key={label}>

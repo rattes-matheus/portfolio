@@ -12,7 +12,7 @@ export function PageLayout({
   return (
     <div className="flex min-h-dvh flex-col">
       {header}
-      <main className="flex-auto">{children}</main>
+      <main className="flex flex-auto flex-col">{children}</main>
       {footer}
     </div>
   );

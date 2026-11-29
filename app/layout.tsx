@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Fraunces, Geist, Geist_Mono } from "next/font/google";import { Header } from "@/components/layout/header";
+import { Fraunces, Geist, Geist_Mono } from "next/font/google";
+import { Header } from "@/components/layout/header";
 import { PageLayout } from "@/components/layout/page-layout";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import "./globals.css";
@@ -31,7 +32,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="pt-BR"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable}`}    >
+      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable}`}
+    >
       <body className="paper-texture font-sans antialiased">
         <ThemeProvider>
           <PageLayout header={<Header />}>{children}</PageLayout>

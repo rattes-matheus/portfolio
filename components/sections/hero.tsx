@@ -8,16 +8,19 @@ import { HeroPortrait } from "./hero-portrait";
 
 export function Hero() {
   return (
-    <Section aria-labelledby="apresentacao">
-      <Container className="grid gap-6 lg:grid-cols-2 lg:grid-rows-[auto_1fr_auto] lg:gap-x-12">
-        <div className="min-w-0 lg:self-end">
+    <Section
+      aria-labelledby="apresentacao"
+      className="grid flex-auto items-center"
+    >
+      <Container className="grid max-w-7xl! gap-6 lg:grid-cols-2 lg:grid-rows-[1fr_auto_auto_1fr_auto] lg:gap-x-10 xl:gap-x-16">
+        <div className="min-w-0 lg:col-start-1 lg:row-start-2">
           <p className="flex items-center gap-2 font-mono text-caption text-secondary">
             <span aria-hidden="true" className="size-2 shrink-0 bg-primary" />
             {introduction.label}
           </p>
           <h1
             id="apresentacao"
-            className="mt-4 max-w-[9ch] font-editorial text-[clamp(3rem,2rem+5vw,7rem)] leading-[0.88] font-semibold italic tracking-tight"
+            className="mt-4 max-w-[9ch] font-editorial text-[clamp(3rem,2rem+5vw,7rem)] leading-[0.88] font-semibold tracking-tight italic"
           >
             {introduction.name}
             <span className="text-primary">.</span>
@@ -27,11 +30,11 @@ export function Hero() {
           </p>
         </div>
 
-        <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+        <div className="min-w-0 lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:self-center">
           <HeroPortrait />
         </div>
 
-        <div className="min-w-0 lg:col-start-1 lg:row-start-2">
+        <div className="min-w-0 lg:col-start-1 lg:row-start-3">
           <p className="max-w-reading font-mono text-body text-secondary">
             {introduction.description}
           </p>
@@ -51,7 +54,7 @@ export function Hero() {
           </p>
         </div>
 
-        <p className="flex items-center gap-2 font-mono text-caption text-secondary lg:col-start-2 lg:row-start-3 lg:justify-center">
+        <p className="flex items-center gap-2 font-mono text-caption text-secondary lg:col-start-2 lg:row-start-5 lg:justify-center">
           <MapPin aria-hidden="true" size={16} /> {introduction.location}
         </p>
       </Container>

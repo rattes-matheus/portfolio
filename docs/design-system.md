@@ -47,9 +47,9 @@ Use os utilitários `text-display`, `text-heading` e `text-subheading` com `font
 
 O [ThemeProvider](../components/providers/theme-provider.tsx) envolve o conteúdo do layout raiz. O next-themes aplica a classe `light` ou `dark` no `html` com um script executado antes da pintura do conteúdo, restaura a preferência do navegador e desativa as transições durante a troca. O layout continua sendo um Server Component e a supressão de avisos de hidratação fica restrita ao `html`, cujos atributos são modificados pelo script.
 
-O [ThemeToggle](../components/ui/theme-toggle.tsx) usa um grupo de opções nativas. Use Tab para entrar no grupo e as setas para trocar a seleção. As opções Claro, Escuro e Sistema ocupam o mesmo espaço antes e depois da hidratação. Elas ficam disponíveis assim que a preferência pode ser lida.
+O [ThemeToggle](../components/ui/theme-toggle.tsx) alterna entre claro e escuro com um switch. Use Tab para focar e Espaço ou Enter para alternar. O controle mantém suas dimensões durante a hidratação.
 
-O modo Sistema é o padrão e acompanha mudanças em `prefers-color-scheme`. O next-themes persiste a escolha em `localStorage` pela chave `theme`. Ela é restaurada ao recarregar a página ou reabrir o mesmo navegador, desde que o perfil preserve o armazenamento do site.
+Antes da primeira escolha, o tema acompanha `prefers-color-scheme`. O next-themes persiste a escolha em `localStorage` pela chave `theme`. Ela é restaurada ao recarregar a página ou reabrir o mesmo navegador, desde que o perfil preserve o armazenamento do site.
 
 Para criar um componente compatível com os dois temas, use pares como `bg-surface text-foreground` e `bg-primary text-on-primary`. Reserve classes `.light` e `.dark` locais para amostras com tema fixo. Os utilitários semânticos acompanham o tema por CSS, inclusive em Server Components.
 
@@ -77,6 +77,7 @@ Dentro das páginas, use [Container](../components/layout/container.tsx) como `d
 - `py-section` e `mt-section` usam de 2 a 4,5 rem para separar seções.
 - `p-panel` usa de 1 a 2 rem para o preenchimento de superfícies.
 - `max-w-content` limita o conteúdo a 72 rem e `max-w-reading` limita parágrafos a 62 ch.
+- `rounded-button` aplica raio de 0,75 rem aos estilos compartilhados por `Button` e `ButtonLink`.
 - `rounded-paper` aplica raio de 0,25 rem e `shadow-paper` aplica uma sombra discreta dependente do tema.
 - Use o espaçamento padrão do Tailwind para distâncias locais e `motion-safe:transition-colors` para transições de cor de 150 ms que respeitam a preferência de movimento reduzido.
 
@@ -84,12 +85,12 @@ Comece com uma coluna e margens fluidas desde 320 px. Na demonstração, a palet
 
 ## Textura de papel
 
-A classe `paper-texture` sobrepõe dois padrões CSS de baixa opacidade ao fundo do elemento. A variável `--paper-grain` controla a cor e a opacidade em cada tema. O fundo global aplica a classe no `body` e recebe as cores do tema ativo. Regiões transparentes revelam esse fundo. As amostras de tema mantêm fundos opacos e textura própria para demonstrar os dois temas independentemente. Use `bg-surface` para uma superfície lisa.
+A classe `paper-texture` usa o SVG local `public/textures/paper.svg`, com ruído em escalas diferentes para criar grão, fibras e variações suaves de tom. A camada fica atrás do conteúdo e ignora interações. Ajuste `--paper-texture-opacity` em cada tema para controlar sua intensidade. O fundo global aplica a classe no `body` e recebe as cores do tema ativo. Regiões transparentes revelam esse fundo. As amostras de tema mantêm fundos opacos e textura própria para demonstrar os dois temas independentemente. Use `bg-surface` para uma superfície lisa.
 
 ## Exemplos
 
 ```tsx
-<section className="bg-background paper-texture px-gutter py-section text-foreground">
+<section className="paper-texture bg-background px-gutter py-section text-foreground">
   <h2 className="font-editorial text-heading">Arquivo digital</h2>
   <p className="max-w-reading text-body">Notas sobre computação.</p>
 </section>

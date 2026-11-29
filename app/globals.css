@@ -39,6 +39,7 @@
   --container-content: 72rem;
   --container-reading: 62ch;
   --radius-paper: 0.25rem;
+  --radius-button: 0.75rem;
   --default-transition-duration: 150ms;
 }
 
@@ -58,7 +59,7 @@
     --primary-hover: #444929;
     --surface-hover: #dac9a9;
     --focus: #555b32;
-    --paper-grain: rgb(61 43 19 / 6%);
+    --paper-texture-opacity: 0.32;
     --paper-shadow: rgb(36 37 27 / 12%);
   }
 
@@ -76,8 +77,12 @@
     --primary-hover: #a5ae60;
     --surface-hover: #323624;
     --focus: #c4cc78;
-    --paper-grain: rgb(237 227 207 / 7%);
+    --paper-texture-opacity: 0.36;
     --paper-shadow: rgb(0 0 0 / 34%);
+  }
+
+  html {
+    background-color: var(--background);
   }
 
   body {
@@ -103,18 +108,18 @@
 }
 
 @utility paper-texture {
-  background-image:
-    radial-gradient(
-      circle at 1px 2px,
-      var(--paper-grain) 0.65px,
-      transparent 1px
-    ),
-    radial-gradient(
-      circle at 3px 1px,
-      var(--paper-grain) 0.55px,
-      transparent 1px
-    );
-  background-size:
-    7px 9px,
-    11px 13px;
+  isolation: isolate;
+  position: relative;
+
+  &::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    background: url("/textures/paper.svg") repeat;
+    opacity: var(--paper-texture-opacity);
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+    content: "";
+  }
 }

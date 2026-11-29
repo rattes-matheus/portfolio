@@ -30,7 +30,7 @@ function ThemeSample({ theme }: { theme: "light" | "dark" }) {
 
   return (
     <section aria-labelledby={headingId} className={`${theme} min-w-0`}>
-      <div className="h-full rounded-paper border border-border bg-background paper-texture text-foreground shadow-paper">
+      <div className="paper-texture h-full rounded-paper border border-border bg-background text-foreground shadow-paper">
         <SectionHeading
           id={headingId}
           title={title}
@@ -128,7 +128,9 @@ export default function DesignSystemPage() {
           title="Design system"
           description="Amostras de cor, tipografia, textura e componentes nos temas claro e escuro."
         />
-        <ThemeToggle />
+        <div className="mt-6">
+          <ThemeToggle />
+        </div>
       </Container>
 
       <Section id="comparacao" aria-label="Comparação de temas">

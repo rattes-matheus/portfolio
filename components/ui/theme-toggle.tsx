@@ -1,63 +1,42 @@
 "use client";
 
-import { Monitor, Moon, Sun } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
-import { useId, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 
-const options = [
-  { value: "light", label: "Claro", Icon: Sun },
-  { value: "dark", label: "Escuro", Icon: Moon },
-  { value: "system", label: "Sistema", Icon: Monitor },
-] as const;
-
-// The server snapshot keeps the controls inactive until browser preferences can be read.
 const subscribe = () => () => {};
 const getClientSnapshot = () => true;
 const getServerSnapshot = () => false;
 
-export function ThemeToggle({ compact = false }: { compact?: boolean }) {
-  const name = useId();
-  const { theme, setTheme } = useTheme();
+export function ThemeToggle() {
+  const { resolvedTheme, setTheme } = useTheme();
   const mounted = useSyncExternalStore(
     subscribe,
     getClientSnapshot,
     getServerSnapshot,
   );
+  const isDark = mounted && resolvedTheme === "dark";
 
   return (
-    <fieldset
+    <button
+      type="button"
+      role="switch"
+      aria-label="Tema escuro"
+      aria-checked={isDark}
       disabled={!mounted}
-      className={compact ? "min-w-0" : "mt-6 min-w-0"}
+      onClick={() => setTheme(isDark ? "light" : "dark")}
+      className="inline-flex min-h-11 w-20 cursor-pointer items-center justify-center rounded-full disabled:cursor-default"
     >
-      <legend
-        className={
-          compact ? "sr-only" : "mb-2 font-mono text-caption text-secondary"
-        }
+      <span
+        aria-hidden="true"
+        className="relative isolate grid h-9 w-full grid-cols-2 place-items-center rounded-full border border-focus bg-primary text-on-primary shadow-paper"
       >
-        Tema da página
-      </legend>
-      <div className={compact ? "flex" : "flex flex-wrap gap-2"}>
-        {options.map(({ value, label, Icon }) => (
-          <div key={value} className="relative">
-            <input
-              id={`${name}-${value}`}
-              className="peer sr-only"
-              type="radio"
-              name={name}
-              value={value}
-              checked={mounted && theme === value}
-              onChange={() => setTheme(value)}
-            />
-            <label
-              htmlFor={`${name}-${value}`}
-              className={`flex min-h-11 cursor-pointer items-center gap-1.5 rounded-paper border border-focus bg-surface px-2.5 text-caption font-medium text-foreground peer-checked:bg-primary peer-checked:text-on-primary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-focus peer-disabled:cursor-default hover:bg-surface-hover peer-checked:hover:bg-primary-hover motion-safe:transition-colors ${compact ? "min-w-11 justify-center" : ""}`}
-            >
-              <Icon aria-hidden="true" className="size-4 shrink-0" />
-              <span className={compact ? "sr-only" : undefined}>{label}</span>
-            </label>
-          </div>
-        ))}
-      </div>
-    </fieldset>
+        <span
+          className={`absolute inset-s-0.5 -z-10 size-8 rounded-full bg-background motion-safe:transition-transform ${isDark ? "translate-x-[2.625rem]" : ""}`}
+        />
+        <Sun size={16} className={isDark ? undefined : "text-foreground"} />
+        <Moon size={16} className={isDark ? "text-foreground" : undefined} />
+      </span>
+    </button>
   );
 }
