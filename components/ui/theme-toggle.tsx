@@ -15,7 +15,7 @@ const subscribe = () => () => {};
 const getClientSnapshot = () => true;
 const getServerSnapshot = () => false;
 
-export function ThemeToggle() {
+export function ThemeToggle({ compact = false }: { compact?: boolean }) {
   const name = useId();
   const { theme, setTheme } = useTheme();
   const mounted = useSyncExternalStore(
@@ -25,11 +25,18 @@ export function ThemeToggle() {
   );
 
   return (
-    <fieldset disabled={!mounted} className="mt-6 min-w-0">
-      <legend className="mb-2 font-mono text-caption text-secondary">
+    <fieldset
+      disabled={!mounted}
+      className={compact ? "min-w-0" : "mt-6 min-w-0"}
+    >
+      <legend
+        className={
+          compact ? "sr-only" : "mb-2 font-mono text-caption text-secondary"
+        }
+      >
         Tema da página
       </legend>
-      <div className="flex flex-wrap gap-2">
+      <div className={compact ? "flex" : "flex flex-wrap gap-2"}>
         {options.map(({ value, label, Icon }) => (
           <div key={value} className="relative">
             <input
@@ -43,10 +50,10 @@ export function ThemeToggle() {
             />
             <label
               htmlFor={`${name}-${value}`}
-              className="flex min-h-11 cursor-pointer items-center gap-1.5 rounded-paper border border-focus bg-surface px-2.5 text-caption font-medium text-foreground peer-checked:bg-primary peer-checked:text-on-primary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-focus peer-disabled:cursor-default hover:bg-surface-hover peer-checked:hover:bg-primary-hover motion-safe:transition-colors"
+              className={`flex min-h-11 cursor-pointer items-center gap-1.5 rounded-paper border border-focus bg-surface px-2.5 text-caption font-medium text-foreground peer-checked:bg-primary peer-checked:text-on-primary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-focus peer-disabled:cursor-default hover:bg-surface-hover peer-checked:hover:bg-primary-hover motion-safe:transition-colors ${compact ? "min-w-11 justify-center" : ""}`}
             >
               <Icon aria-hidden="true" className="size-4 shrink-0" />
-              {label}
+              <span className={compact ? "sr-only" : undefined}>{label}</span>
             </label>
           </div>
         ))}

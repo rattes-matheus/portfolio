@@ -1,6 +1,6 @@
 # Design system
 
-A base visual usa superfícies de papel, tons verde-oliva, títulos em Bricolage Grotesque e detalhes monoespaçados. Os tokens são definidos em `app/globals.css` e compartilhados entre as duas amostras da página inicial.
+A base visual usa superfícies de papel, tons verde-oliva, títulos em Bricolage Grotesque e detalhes monoespaçados. Os tokens são definidos em `app/globals.css` e compartilhados entre as duas amostras de `/design-system`.
 
 ## Paleta e tokens semânticos
 
@@ -19,7 +19,7 @@ A base visual usa superfícies de papel, tons verde-oliva, títulos em Bricolage
 | `--surface-hover` | `#DAC9A9` | `#323624` | Hover de controles em superfície          |
 | `--focus`         | `#555B32` | `#C4CC78` | Indicador de foco e contornos interativos |
 
-O tema claro é o padrão de `:root`. As classes `.light` e `.dark` redefinem os tokens dentro do seu escopo. As amostras da página inicial usam essas classes em regiões fixas para que as duas paletas continuem visíveis durante a troca de tema.
+O tema claro é o padrão de `:root`. As classes `.light` e `.dark` redefinem os tokens dentro do seu escopo. As amostras de `/design-system` usam essas classes em regiões fixas para que as duas paletas continuem visíveis durante a troca de tema.
 
 O Tailwind CSS 4 expõe as cores com `@theme inline`, em utilitários como `bg-background`, `text-secondary` e `border-border`. Use as combinações da tabela para manter o contraste mínimo de 4,5:1 para texto comum. Use `border-focus` quando o contorno for necessário para identificar o controle. O foco de teclado usa um contorno de 2 px com afastamento de 3 px.
 
@@ -53,6 +53,24 @@ O modo Sistema é o padrão e acompanha mudanças em `prefers-color-scheme`. O n
 
 Para criar um componente compatível com os dois temas, use pares como `bg-surface text-foreground` e `bg-primary text-on-primary`. Reserve classes `.light` e `.dark` locais para amostras com tema fixo. Os utilitários semânticos acompanham o tema por CSS, inclusive em Server Components.
 
+## Layout global
+
+O [PageLayout](../components/layout/page-layout.tsx) fica dentro do ThemeProvider no layout raiz. Ele organiza o único `main` entre as regiões opcionais de `header` e `footer`. O conteúdo principal cresce em uma coluna flexível com altura mínima de `100dvh`. Assim, um rodapé pode ficar na base da viewport em páginas curtas e seguir o conteúdo em páginas longas. Quando essas regiões forem implementadas, passe elementos semânticos `header` e `footer` nas propriedades correspondentes.
+
+Dentro das páginas, use [Container](../components/layout/container.tsx) como `div` para centralizar o conteúdo. Use [Section](../components/layout/section.tsx) para agrupar conteúdo relacionado e aplicar `py-section`. Atribua um `id` à seção para links por âncora e associe seu nome ao título com `aria-labelledby`.
+
+```tsx
+<Section id="projetos" aria-labelledby="titulo-projetos">
+  <Container>
+    <SectionHeading id="titulo-projetos" title="Projetos" />
+    <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
+      <p>Projetos selecionados</p>
+      <p>Experimentos recentes</p>
+    </div>
+  </Container>
+</Section>
+```
+
 ## Espaçamentos e responsividade
 
 - `px-gutter` define margens internas laterais de 1 a 3 rem.
@@ -62,11 +80,11 @@ Para criar um componente compatível com os dois temas, use pares como `bg-surfa
 - `rounded-paper` aplica raio de 0,25 rem e `shadow-paper` aplica uma sombra discreta dependente do tema.
 - Use o espaçamento padrão do Tailwind para distâncias locais e `motion-safe:transition-colors` para transições de cor de 150 ms que respeitam a preferência de movimento reduzido.
 
-Comece com uma coluna e margens fluidas desde 320 px. Na demonstração, a paleta passa de duas a três colunas a partir de `sm` (40 rem) e as amostras de tema aparecem lado a lado a partir de `lg` (64 rem). Os botões quebram linha quando necessário.
+Comece com uma coluna e margens fluidas desde 320 px. Na demonstração, a paleta passa de duas a três colunas a partir de `sm` (40 rem) e as amostras de tema aparecem lado a lado a partir de `lg` (64 rem). A demonstração de grid usa `grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6` para abrir duas colunas a partir de 48 rem. Para conteúdo mais denso, como a comparação de temas, use `lg:grid-cols-2`. Use `flex flex-wrap` para grupos de controles que precisam quebrar linha.
 
 ## Textura de papel
 
-A classe `paper-texture` sobrepõe dois padrões CSS de baixa opacidade ao fundo do elemento. A variável `--paper-grain` controla a cor e a opacidade em cada tema. Use a classe em áreas de papel, combinada com `bg-background`. Superfícies lisas dentro de uma área texturizada podem usar `bg-surface`.
+A classe `paper-texture` sobrepõe dois padrões CSS de baixa opacidade ao fundo do elemento. A variável `--paper-grain` controla a cor e a opacidade em cada tema. O fundo global aplica a classe no `body` e recebe as cores do tema ativo. Regiões transparentes revelam esse fundo. As amostras de tema mantêm fundos opacos e textura própria para demonstrar os dois temas independentemente. Use `bg-surface` para uma superfície lisa.
 
 ## Exemplos
 
@@ -94,7 +112,7 @@ Use `className` para compor espaçamento e posicionamento. Links internos usam c
 Use botões para ações e links para destinos. Dê um nome acessível a um botão que contenha apenas ícone, por exemplo com `aria-label`. Os slots para ícones são decorativos. Escolha o nível do título pela hierarquia do documento. Mantenha manipuladores de eventos em componentes cliente quando a ação precisar de JavaScript.
 
 ```tsx
-<Container as="main" className="py-section">
+<Container className="py-section">
   <SectionHeading
     level={1}
     title="Projetos"

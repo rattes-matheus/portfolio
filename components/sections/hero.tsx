@@ -1,0 +1,60 @@
+import { ArrowUpRight, MapPin } from "lucide-react";
+import { Container } from "@/components/layout/container";
+import { Section } from "@/components/layout/section";
+import { Button } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button-link";
+import { introduction } from "@/data/portfolio";
+import { HeroPortrait } from "./hero-portrait";
+
+export function Hero() {
+  return (
+    <Section aria-labelledby="apresentacao">
+      <Container className="grid gap-6 lg:grid-cols-2 lg:grid-rows-[auto_1fr_auto] lg:gap-x-12">
+        <div className="min-w-0 lg:self-end">
+          <p className="flex items-center gap-2 font-mono text-caption text-secondary">
+            <span aria-hidden="true" className="size-2 shrink-0 bg-primary" />
+            {introduction.label}
+          </p>
+          <h1
+            id="apresentacao"
+            className="mt-4 max-w-[9ch] font-editorial text-[clamp(3rem,2rem+5vw,6.5rem)] leading-[0.92] font-extrabold tracking-tight"
+          >
+            {introduction.name}
+            <span className="text-primary">.</span>
+          </h1>
+          <p className="mt-5 max-w-[24ch] font-editorial text-heading">
+            {introduction.subtitle}
+          </p>
+        </div>
+
+        <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <HeroPortrait />
+        </div>
+
+        <div className="min-w-0 lg:col-start-1 lg:row-start-2">
+          <p className="max-w-reading font-mono text-body text-secondary">
+            {introduction.description}
+          </p>
+          <div className="mt-5 flex flex-wrap items-center gap-3 font-mono">
+            <Button disabled aria-describedby="projetos-status">
+              {introduction.projectsLabel}
+            </Button>
+            <ButtonLink href={introduction.githubUrl} variant="secondary">
+              GitHub <ArrowUpRight aria-hidden="true" size={16} />
+            </ButtonLink>
+          </div>
+          <p
+            id="projetos-status"
+            className="mt-2 font-mono text-caption text-secondary"
+          >
+            Projetos em breve.
+          </p>
+        </div>
+
+        <p className="flex items-center gap-2 font-mono text-caption text-secondary lg:col-start-2 lg:row-start-3 lg:justify-center">
+          <MapPin aria-hidden="true" size={16} /> {introduction.location}
+        </p>
+      </Container>
+    </Section>
+  );
+}

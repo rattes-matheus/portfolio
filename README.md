@@ -1,6 +1,6 @@
 # Portfólio de Matheus Rattes
 
-Portfólio pessoal em desenvolvimento incremental. A página inicial apresenta uma demonstração provisória dos temas claro e escuro, com um seletor para aplicar o tema claro, escuro ou acompanhar o sistema. A identidade visual planejada tem inspiração editorial retrô e referências à computação.
+Portfólio pessoal em desenvolvimento incremental. A página inicial apresenta Matheus Rattes e inclui navegação responsiva e seleção de tema. A demonstração de componentes está em `/design-system`. A identidade visual planejada tem inspiração editorial retrô e referências à computação.
 
 Consulte o [design system](docs/design-system.md) para conhecer os tokens, a escala tipográfica e os padrões responsivos.
 

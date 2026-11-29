@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
+import { Header } from "@/components/layout/header";
+import { PageLayout } from "@/components/layout/page-layout";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import "./globals.css";
 
@@ -31,8 +33,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${bricolage.variable}`}
     >
-      <body className="min-h-dvh font-sans antialiased">
-        <ThemeProvider>{children}</ThemeProvider>
+      <body className="paper-texture font-sans antialiased">
+        <ThemeProvider>
+          <PageLayout header={<Header />}>{children}</PageLayout>
+        </ThemeProvider>
       </body>
     </html>
   );
