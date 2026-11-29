@@ -11,6 +11,20 @@ const illustrations = [
     sizes: "(min-width: 1024px) 460px, 75vw",
   },
   {
+    key: "paperBeige2",
+    file: "Papel Antigo Quadriculado em Tons Terrosos.png",
+    width: 1254,
+    height: 1254,
+    sizes: "460px",
+  },
+  {
+    key: "paperBeige3",
+    file: "Papel Antigo Quadriculado em Tons Terrosos.png",
+    width: 1254,
+    height: 1254,
+    sizes: "460px",
+  },
+  {
     key: "paperGreen",
     file: "Papel Quadriculado Verde Oliva Vintage.png",
     width: 1254,

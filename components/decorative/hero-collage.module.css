@@ -36,9 +36,29 @@
   --opacity: 0.84;
 }
 
+.paperBeige2 {
+  --display: none;
+  --x: -10%;
+  --y: 30%;
+  --width: 75%;
+  --rotation: -12deg;
+  --opacity: 0.85;
+  --layer: -1;
+}
+
+.paperBeige3 {
+  --display: none;
+  --x: 38%;
+  --y: 30%;
+  --width: 80%;
+  --rotation: 12deg;
+  --opacity: 0.85;
+  --layer: -1;
+}
+
 .paperGreen {
   --x: 43%;
-  --y: 36%;
+  --y: 25%;
   --width: 55%;
   --rotation: 5deg;
   --opacity: 0.88;
@@ -46,10 +66,10 @@
 
 .terminal {
   --display: none;
-  --x: -7%;
-  --y: 19%;
-  --width: 44%;
-  --rotation: -7deg;
+  --x: -25%;
+  --y: 14%;
+  --width: 65%;
+  --rotation: -5deg;
   --layer: 10;
 }
 
@@ -57,15 +77,14 @@
   --x: 0%;
   --bottom: 0%;
   --width: 34%;
-  --rotation: -5deg;
   --layer: 30;
 }
 
 .note {
   --display: none;
-  --x: 77%;
-  --y: 27%;
-  --width: 29%;
+  --x: 100%;
+  --y: 20%;
+  --width:50%;
   --rotation: 4deg;
   --layer: 30;
 }
@@ -74,23 +93,22 @@
   --display: none;
   --x: 1%;
   --y: 3%;
-  --width: 19%;
-  --rotation: -4deg;
+  --width: 21%;
   --layer: 30;
 }
 
 .pacman {
   --display: none;
-  --x: 83%;
-  --y: 4%;
-  --width: 22%;
+  --x: 100%;
+  --y: 8%;
+  --width: 30%;
   --layer: 30;
 }
 
 .alien {
   --x: 79%;
   --bottom: 0%;
-  --width: 19%;
+  --width: 30%;
   --layer: 30;
 }
 
@@ -108,24 +126,25 @@
   }
 
   .paperBeige {
-    --x: 28%;
-    --y: 1%;
+    --x: 37%;
+    --y: -8%;
     --width: 74%;
+    
   }
+  
 
   .paperGreen {
-    --x: 52%;
-    --width: 51%;
+    --x: 67%;
+    --width: 60%;
   }
 
   .computer {
-    --x: -2%;
-    --width: 40%;
-  }
-
+  --x: -2%;
+  --width: 50%;
+}
   .alien {
-    --x: 83%;
-    --bottom: 13%;
+    --x: 90%;
+    --bottom: 17%;
   }
 
   .microchip,
@@ -140,19 +159,24 @@
     --display: block;
   }
 
+  .paperBeige2,
+  .paperBeige3 {
+    --display: block;
+  }
+
   .computer {
-    --x: -8%;
+    --x: -20%;
     --bottom: 0%;
   }
 
   .microchip {
-    --x: -5%;
+    --x: -15%;
   }
 }
 
 @media (width >= 90rem) {
   .terminal {
-    --x: -13%;
+    --x: -30%;
   }
 }
 
