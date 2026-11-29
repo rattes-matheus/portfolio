@@ -41,7 +41,7 @@ function JavaEditor() {
           </pre>
         </div>
       </div>
-      <figcaption className={styles.caption}>FIG. 01 — SOURCE CODE</figcaption>
+
     </figure>
   );
 }
@@ -49,21 +49,19 @@ function JavaEditor() {
 export function About({ className }: { className: string }) {
   return (
     <Section id="sobre" aria-labelledby="sobre-titulo" 
-      className={`${className} flex min-h-[calc(120dvh-var(--site-header-offset))] items-center py-6!`}
+      className={`${className} flex min-h-dvh items-center pt-28! pb-6!`}
     >
       <Container className="max-w-[120rem]!">
         <div className={`paper-texture ${styles.panel}`}>
           <header className={styles.chapter}>
-            <span>01 / SOBRE MIM</span>
-            <span lang="en">ABOUT ME</span>
+            <span>SOBRE MIM</span>
           </header>
           <div className={styles.content}>
             <div className={styles.intro}>
-              <p className={styles.eyebrow}>PRAZER, MATHEUS.</p>
               <h2 id="sobre-titulo" className={styles.title}>
-                Entender para
+                Apaixonado por
                 <br />
-                <em>construir.</em>
+                <em>tecnologia</em>
                 <span className={styles.dot} aria-hidden="true" />
               </h2>
               <div className={styles.description}>
@@ -85,14 +83,13 @@ export function About({ className }: { className: string }) {
           </div>
           <div className={styles.ornament} aria-hidden="true">
             <Image
-              src="/illustrations/Ícone de Microchip Verde Oliva.png"
+              src="/illustrations/tux.png"
               alt=""
               width={1536}
               height={1024}
               sizes="(max-width: 767px) 72px, 144px"
               className={styles.chip}
             />
-            <span>0x0002</span>
           </div>
         </div>
       </Container>

@@ -109,9 +109,12 @@
     }
   }
 
-  #inicio,
-  #sobre {
+  #inicio {
     scroll-margin-top: var(--site-header-offset);
+  }
+
+  #sobre {
+    scroll-margin-top: 0;
   }
 
   body {

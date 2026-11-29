@@ -23,7 +23,7 @@ export const introduction = {
 
 export const about: { paragraphs: readonly string[]; resumeHref?: string } = {
   paragraphs: [
-    "Minha curiosidade pela computação vai além das linhas de código. Busco compreender como as coisas funcionam, explorar novas ideias e transformar conhecimento em soluções.",
-    "Entre pesquisa e desenvolvimento, sigo construindo minha trajetória na tecnologia.",
+    "Desde criança, sou fascinado pelo universo da computação e pela possibilidade de entender como a tecnologia funciona, sempre tendo contato com essa área. Minha curiosidade sempre me levou a explorar tanto o hardware quanto o software, buscando compreender desde os componentes físicos de um computador até a lógica por trás de cada programa.",
+    "Hoje, essa paixão se reflete no meu interesse por desenvolvimento, segurança computacional e infraestrutura de redes, e busco oportunidades de aprender e atuar no mercado de TI ",
   ],
 };

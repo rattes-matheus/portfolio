@@ -80,7 +80,7 @@
 
 .description {
   display: grid;
-  max-width: 38ch;
+  max-width: 60ch;
   gap: 1rem;
   color: var(--secondary);
   font-family: var(--font-fraunces), Georgia, serif;
@@ -227,16 +227,13 @@
 }
 
 .chip {
-  width: 4.5rem;
+  width: 6rem;
   height: auto;
-  opacity: 0.48;
-  transform: rotate(-13deg);
+  opacity: 0.9;
   transition: transform 220ms ease;
 }
 
-:global(.dark) .chip {
-  filter: brightness(2);
-}
+
 
 @media (min-width: 48rem) {
   .content {
@@ -268,7 +265,7 @@
   }
 
   .description {
-    max-width: min(38ch, calc(100% - 5.5rem));
+    max-width: min(60ch, calc(100% - 5.5rem));
   }
 }
 
@@ -286,7 +283,7 @@
   }
 
   .chip:hover {
-    transform: translateY(-0.2rem) rotate(-10deg);
+    transform: translateY(-0.4rem) rotate(0deg) scale(1.05);
   }
 }
 
