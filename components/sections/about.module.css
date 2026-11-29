@@ -1,9 +1,23 @@
 .panel {
   --panel-inset: clamp(1rem, 3.2vw, 3rem);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  min-height: calc(
+    100dvh - var(--site-header-offset) - 3rem
+  );
+
   padding: clamp(1rem, 2.2vw, 2rem) var(--panel-inset);
   border: 1px solid var(--border);
   border-radius: 1rem;
-  background-color: color-mix(in srgb, var(--surface) 65%, var(--background));
+
+  background-color: color-mix(
+    in srgb,
+    var(--surface) 65%,
+    var(--background)
+  );
 }
 
 .chapter {
@@ -24,6 +38,8 @@
 
 .content {
   display: grid;
+  flex: 1;
+  align-content: center;
   gap: 2rem;
   padding-block: clamp(1.5rem, 3.2vw, 2.75rem) 0.5rem;
   animation: enter 400ms ease both;
@@ -49,7 +65,7 @@
 .title {
   margin-block: 0.6rem 1.25rem;
   font-family: var(--font-playfair), var(--font-fraunces), Georgia, serif;
-  font-size: clamp(2rem, 4.8vw, 4rem);
+  font-size: clamp(2rem, 4.8vw, 6rem);
   line-height: 1.06;
 }
 
@@ -68,6 +84,7 @@
   gap: 1rem;
   color: var(--secondary);
   font-family: var(--font-fraunces), Georgia, serif;
+  font-size: clamp(1rem, 1.2vw, 1.25rem);
 }
 
 .resume {
@@ -91,7 +108,7 @@
 
 .figure {
   width: 100%;
-  max-width: 22rem;
+  max-width: 28rem;
   min-width: 0;
   padding-inline: 0.35rem;
   justify-self: center;
@@ -133,6 +150,7 @@
   color: #dddcc9;
   font-family: var(--font-geist-mono);
   transition: transform 220ms ease;
+  min-height: clamp(28rem, 60dvh, 38rem);
 }
 
 .editorBar {
@@ -171,7 +189,7 @@
   overflow-x: auto;
   padding: clamp(0.55rem, 1.1vw, 1.2rem);
   font-size: clamp(0.7rem, 1.12vw, 1rem);
-  line-height: 1.55;
+  line-height: 1.85;
 }
 
 .keyword {
@@ -289,5 +307,15 @@
   .content,
   .cursor {
     animation: none;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .panel {
+    min-height: auto;
+  }
+
+  .content {
+    align-content: start;
   }
 }

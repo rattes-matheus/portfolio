@@ -48,8 +48,10 @@ function JavaEditor() {
 
 export function About({ className }: { className: string }) {
   return (
-    <Section id="sobre" aria-labelledby="sobre-titulo" className={className}>
-      <Container className="max-w-7xl!">
+    <Section id="sobre" aria-labelledby="sobre-titulo" 
+      className={`${className} flex min-h-[calc(120dvh-var(--site-header-offset))] items-center py-6!`}
+    >
+      <Container className="max-w-[120rem]!">
         <div className={`paper-texture ${styles.panel}`}>
           <header className={styles.chapter}>
             <span>01 / SOBRE MIM</span>
