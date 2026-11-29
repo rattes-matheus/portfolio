@@ -17,12 +17,12 @@ export function Hero() {
           </p>
           <h1
             id="apresentacao"
-            className="mt-4 max-w-[9ch] font-editorial text-[clamp(3rem,2rem+5vw,6.5rem)] leading-[0.92] font-extrabold tracking-tight"
+            className="mt-4 max-w-[9ch] font-editorial text-[clamp(3rem,2rem+5vw,7rem)] leading-[0.88] font-semibold italic tracking-tight"
           >
             {introduction.name}
             <span className="text-primary">.</span>
           </h1>
-          <p className="mt-5 max-w-[24ch] font-editorial text-heading">
+          <p className="mt-5 max-w-[24ch] font-editorial text-heading font-normal italic">
             {introduction.subtitle}
           </p>
         </div>
