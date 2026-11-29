@@ -14,8 +14,9 @@ import { HeroPortrait } from "./hero-portrait";
 export function Hero() {
   return (
     <Section
+      id="inicio"
       aria-labelledby="apresentacao"
-      className="relative grid flex-auto items-center overflow-x-clip"
+      className="relative grid min-h-[calc(100dvh-var(--site-header-offset))] items-center overflow-x-clip"
     >
       <HeroPixelMosaic />
       <div

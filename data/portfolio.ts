@@ -1,9 +1,13 @@
-export const navigation: ReadonlyArray<{ label: string; href?: string }> = [
-  { label: "Início", href: "/" },
-  { label: "Sobre" },
-  { label: "Formação" },
-  { label: "Projetos" },
-  { label: "Contato" },
+export const navigation: ReadonlyArray<{
+  label: string;
+  section: string;
+  available?: boolean;
+}> = [
+  { label: "Início", section: "inicio", available: true },
+  { label: "Sobre", section: "sobre", available: true },
+  { label: "Formação", section: "formacao" },
+  { label: "Projetos", section: "projetos" },
+  { label: "Contato", section: "contato" },
 ];
 
 export const introduction = {
@@ -15,4 +19,11 @@ export const introduction = {
   projectsLabel: "Conheça meu trabalho",
   githubUrl: "https://github.com/rattes-matheus",
   location: "Belo Horizonte, BR",
+};
+
+export const about: { paragraphs: readonly string[]; resumeHref?: string } = {
+  paragraphs: [
+    "Minha curiosidade pela computação vai além das linhas de código. Busco compreender como as coisas funcionam, explorar novas ideias e transformar conhecimento em soluções.",
+    "Entre pesquisa e desenvolvimento, sigo construindo minha trajetória na tecnologia.",
+  ],
 };

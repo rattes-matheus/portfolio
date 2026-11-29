@@ -1,9 +1,8 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { navigation } from "@/data/portfolio";
 
@@ -12,6 +11,44 @@ export function HeaderNavigation() {
   const id = useId();
   const trigger = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("inicio");
+
+  useEffect(() => {
+    if (pathname !== "/") return;
+
+    const about = document.getElementById("sobre");
+    if (!about) return;
+
+    let observer: IntersectionObserver | undefined;
+
+    function observeSection(section: HTMLElement) {
+      observer?.disconnect();
+
+      const height = document.documentElement.clientHeight;
+      // Keep the observation line reachable when Sobre is shorter than the viewport.
+      const line = Math.max(
+        Math.floor(height * 0.4),
+        height - section.offsetHeight + 1,
+      );
+      observer = new IntersectionObserver(
+        ([entry]) =>
+          setActiveSection(entry.isIntersecting ? "sobre" : "inicio"),
+        { rootMargin: `-${line}px 0px -${height - line - 1}px 0px` },
+      );
+      observer.observe(section);
+    }
+
+    const refresh = () => observeSection(about);
+    const resizeObserver = new ResizeObserver(refresh);
+    resizeObserver.observe(about);
+    window.addEventListener("resize", refresh);
+
+    return () => {
+      window.removeEventListener("resize", refresh);
+      resizeObserver.disconnect();
+      observer?.disconnect();
+    };
+  }, [pathname]);
 
   function closeMenu() {
     setOpen(false);
@@ -20,7 +57,7 @@ export function HeaderNavigation() {
 
   return (
     <div
-      className="contents"
+      className="pointer-events-none fixed top-(--site-header-top) left-1/2 z-50 flex max-w-[calc(100%-2rem)] -translate-x-1/2 flex-col items-center"
       onKeyDown={(event) => {
         if (open && event.key === "Escape") {
           event.preventDefault();
@@ -32,7 +69,7 @@ export function HeaderNavigation() {
         ref={trigger}
         size="sm"
         variant="secondary"
-        className="col-start-2 row-start-1 rounded-full! shadow-paper lg:hidden"
+        className="pointer-events-auto rounded-full! shadow-paper lg:hidden"
         aria-label={open ? "Fechar menu" : "Abrir menu"}
         aria-expanded={open}
         aria-controls={id}
@@ -47,24 +84,24 @@ export function HeaderNavigation() {
       <nav
         id={id}
         aria-label="Navegação principal"
-        className={`col-span-full row-start-2 mt-2 min-w-48 justify-self-center rounded-3xl border border-border bg-surface p-2.5 font-mono text-caption shadow-paper lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:mt-0 lg:block lg:rounded-full ${open ? "block" : "hidden"}`}
+        className={`pointer-events-auto mt-2 max-h-[calc(100dvh-5rem)] min-w-48 overflow-y-auto rounded-3xl border border-border bg-surface p-2.5 font-mono text-caption shadow-paper lg:mt-0 lg:block lg:rounded-full ${open ? "block" : "hidden"}`}
       >
         <ul className="grid gap-1 lg:flex lg:items-center lg:gap-2">
-          {navigation.map(({ label, href }) => {
-            const active = href === pathname;
+          {navigation.map(({ label, section, available }) => {
+            const active = pathname === "/" && section === activeSection;
             const itemClass = "flex min-h-11 items-center rounded-full px-4";
 
             return (
               <li key={label}>
-                {href ? (
-                  <Link
-                    href={href}
-                    aria-current={active ? "page" : undefined}
+                {available ? (
+                  <a
+                    href={`${pathname === "/" ? "" : "/"}#${section}`}
+                    aria-current={active ? "location" : undefined}
                     onClick={open ? closeMenu : undefined}
                     className={`${itemClass} ${active ? "bg-primary text-on-primary hover:bg-primary-hover" : "hover:bg-surface-hover"}`}
                   >
                     {label}
-                  </Link>
+                  </a>
                 ) : (
                   <span
                     aria-disabled="true"

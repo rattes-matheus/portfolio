@@ -1,5 +1,19 @@
+import { Playfair_Display } from "next/font/google";
+import { About } from "@/components/sections/about";
 import { Hero } from "@/components/sections/hero";
 
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: "variable",
+  style: ["normal", "italic"],
+  variable: "--font-playfair",
+});
+
 export default function Home() {
-  return <Hero />;
+  return (
+    <>
+      <Hero />
+      <About className={playfair.variable} />
+    </>
+  );
 }

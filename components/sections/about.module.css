@@ -1,0 +1,293 @@
+.panel {
+  --panel-inset: clamp(1rem, 3.2vw, 3rem);
+  padding: clamp(1rem, 2.2vw, 2rem) var(--panel-inset);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background-color: color-mix(in srgb, var(--surface) 65%, var(--background));
+}
+
+.chapter {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--secondary);
+  font-family: var(--font-geist-mono);
+  font-size: 0.875rem;
+}
+
+.chapter [lang] {
+  align-self: center;
+  font-size: 0.75rem;
+}
+
+.content {
+  display: grid;
+  gap: 2rem;
+  padding-block: clamp(1.5rem, 3.2vw, 2.75rem) 0.5rem;
+  animation: enter 400ms ease both;
+}
+
+.intro {
+  min-width: 0;
+}
+
+.eyebrow,
+.resume,
+.caption,
+.ornament {
+  color: var(--secondary);
+  font-family: var(--font-geist-mono);
+}
+
+.eyebrow {
+  font-size: 0.8125rem;
+  letter-spacing: 0.17em;
+}
+
+.title {
+  margin-block: 0.6rem 1.25rem;
+  font-family: var(--font-playfair), var(--font-fraunces), Georgia, serif;
+  font-size: clamp(2rem, 4.8vw, 4rem);
+  line-height: 1.06;
+}
+
+.dot {
+  display: inline-block;
+  width: 0.16em;
+  height: 0.16em;
+  margin-inline-start: 0.4em;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.description {
+  display: grid;
+  max-width: 38ch;
+  gap: 1rem;
+  color: var(--secondary);
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+
+.resume {
+  width: fit-content;
+  margin-top: clamp(1.25rem, 3vw, 2.5rem);
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.8125rem;
+}
+
+.resume a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding-inline-end: 2.5rem;
+}
+
+.resume a:hover {
+  text-decoration: underline;
+}
+
+.figure {
+  width: 100%;
+  max-width: 22rem;
+  min-width: 0;
+  padding-inline: 0.35rem;
+  justify-self: center;
+}
+
+.stack {
+  position: relative;
+  isolation: isolate;
+}
+
+.stack::before,
+.stack::after {
+  position: absolute;
+  z-index: -1;
+  border-radius: 0.35rem;
+  transition: transform 220ms ease;
+  content: "";
+}
+
+.stack::before {
+  inset: 0.8rem 0.4rem -0.65rem -0.85rem;
+  background: url("/illustrations/Papel Antigo Quadriculado em Tons Terrosos.png")
+    center / 125% 100% no-repeat;
+  opacity: 0.65;
+  transform: rotate(2deg);
+}
+
+.stack::after {
+  inset: 0.35rem 0 -0.65rem 0.55rem;
+  background: color-mix(in srgb, var(--border) 75%, var(--surface));
+  transform: rotate(-4deg);
+}
+
+.editor {
+  overflow: hidden;
+  border: 1px solid #535949;
+  border-radius: 0.65rem;
+  background-color: #232921;
+  color: #dddcc9;
+  font-family: var(--font-geist-mono);
+  transition: transform 220ms ease;
+}
+
+.editorBar {
+  position: relative;
+  padding: 0.65rem 0.5rem;
+  border-bottom: 1px solid #535949;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.lights {
+  position: absolute;
+  inset-inline-start: 0.75rem;
+  top: 50%;
+  display: flex;
+  gap: 0.32rem;
+  transform: translateY(-50%);
+}
+
+.lights span {
+  width: 0.39rem;
+  height: 0.39rem;
+  border-radius: 50%;
+  background: #9bb18a;
+}
+
+.lights span:first-child {
+  background: #bd8576;
+}
+
+.lights span:nth-child(2) {
+  background: #c7ad78;
+}
+
+.code {
+  overflow-x: auto;
+  padding: clamp(0.55rem, 1.1vw, 1.2rem);
+  font-size: clamp(0.7rem, 1.12vw, 1rem);
+  line-height: 1.55;
+}
+
+.keyword {
+  color: #e2bc8b;
+}
+
+.string {
+  color: #b8cc9b;
+}
+
+.cursor {
+  display: block;
+  width: 0.65ch;
+  height: 1em;
+  margin-top: 1.1em;
+  background: #b8cc9b;
+  animation: blink 1.2s step-end infinite;
+}
+
+.caption {
+  margin-top: 1.35rem;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.ornament {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+  margin-left: auto;
+  width: fit-content;
+  font-size: 0.75rem;
+}
+
+.chip {
+  width: 4.5rem;
+  height: auto;
+  opacity: 0.48;
+  transform: rotate(-13deg);
+  transition: transform 220ms ease;
+}
+
+:global(.dark) .chip {
+  filter: brightness(2);
+}
+
+@media (min-width: 48rem) {
+  .content {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.85fr);
+    column-gap: clamp(2rem, 5.25vw, 4.75rem);
+    align-items: start;
+  }
+
+  .intro {
+    grid-column: 2;
+    grid-row: 1;
+    padding-top: 0.75rem;
+  }
+
+  .figure {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .ornament {
+    position: absolute;
+    right: var(--panel-inset);
+    bottom: 1rem;
+    flex-direction: column;
+  }
+
+  .chip {
+    width: clamp(5rem, 13vw, 9rem);
+  }
+
+  .description {
+    max-width: min(38ch, calc(100% - 5.5rem));
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .stack:hover .editor {
+    transform: translateY(-0.2rem);
+  }
+
+  .stack:hover::before {
+    transform: translateX(-0.18rem) rotate(3deg);
+  }
+
+  .stack:hover::after {
+    transform: translateX(0.15rem) rotate(-5deg);
+  }
+
+  .chip:hover {
+    transform: translateY(-0.2rem) rotate(-10deg);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.35rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content,
+  .cursor {
+    animation: none;
+  }
+}

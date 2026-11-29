@@ -82,7 +82,36 @@
   }
 
   html {
+    --site-header-top: 0.75rem;
+    --site-header-height: 2.75rem;
+    --site-header-offset: calc(
+      var(--site-header-top) + var(--site-header-height)
+    );
+
     background-color: var(--background);
+  }
+
+  @media (min-width: 40rem) {
+    html {
+      --site-header-top: 1.25rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    html {
+      --site-header-height: 4.125rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  #inicio,
+  #sobre {
+    scroll-margin-top: var(--site-header-offset);
   }
 
   body {
