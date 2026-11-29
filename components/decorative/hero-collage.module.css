@@ -1,0 +1,163 @@
+.collage {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 24rem;
+  margin-inline: auto;
+}
+
+.portrait {
+  position: relative;
+  z-index: 20;
+}
+
+.asset,
+.mosaic {
+  position: absolute;
+  z-index: var(--layer, 0);
+  display: var(--display, block);
+  inset-inline-start: var(--x, auto);
+  inset-block-start: var(--y, auto);
+  inset-block-end: var(--bottom, auto);
+  width: var(--width);
+  max-width: none;
+  height: auto;
+  opacity: var(--opacity, 1);
+  rotate: var(--rotation, 0deg);
+  pointer-events: none;
+  user-select: none;
+}
+
+.paperBeige {
+  --x: 1%;
+  --y: -1%;
+  --width: 82%;
+  --rotation: -4deg;
+  --opacity: 0.84;
+}
+
+.paperGreen {
+  --x: 43%;
+  --y: 36%;
+  --width: 55%;
+  --rotation: 5deg;
+  --opacity: 0.88;
+}
+
+.terminal {
+  --display: none;
+  --x: -7%;
+  --y: 19%;
+  --width: 44%;
+  --rotation: -7deg;
+  --layer: 10;
+}
+
+.computer {
+  --x: 0%;
+  --bottom: 0%;
+  --width: 34%;
+  --rotation: -5deg;
+  --layer: 30;
+}
+
+.note {
+  --display: none;
+  --x: 77%;
+  --y: 27%;
+  --width: 29%;
+  --rotation: 4deg;
+  --layer: 30;
+}
+
+.microchip {
+  --display: none;
+  --x: 1%;
+  --y: 3%;
+  --width: 19%;
+  --rotation: -4deg;
+  --layer: 30;
+}
+
+.pacman {
+  --display: none;
+  --x: 83%;
+  --y: 4%;
+  --width: 22%;
+  --layer: 30;
+}
+
+.alien {
+  --x: 79%;
+  --bottom: 0%;
+  --width: 19%;
+  --layer: 30;
+}
+
+.mosaic {
+  --display: none;
+  --x: 0;
+  --bottom: 0;
+  --width: clamp(0px, calc((100% - 80rem) / 2 - 7rem), 15rem);
+  --opacity: 0.85;
+}
+
+@media (width >= 64rem) {
+  .collage {
+    max-width: none;
+  }
+
+  .paperBeige {
+    --x: 28%;
+    --y: 1%;
+    --width: 74%;
+  }
+
+  .paperGreen {
+    --x: 52%;
+    --width: 51%;
+  }
+
+  .computer {
+    --x: -2%;
+    --width: 40%;
+  }
+
+  .alien {
+    --x: 83%;
+    --bottom: 13%;
+  }
+
+  .microchip,
+  .pacman {
+    --display: block;
+  }
+}
+
+@media (width >= 80rem) {
+  .terminal,
+  .note {
+    --display: block;
+  }
+
+  .computer {
+    --x: -8%;
+    --bottom: 0%;
+  }
+
+  .microchip {
+    --x: -5%;
+  }
+}
+
+@media (width >= 90rem) {
+  .terminal {
+    --x: -13%;
+  }
+}
+
+@media (width >= 120rem) {
+  .mosaic {
+    --display: block;
+  }
+}

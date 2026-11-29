@@ -1,4 +1,8 @@
 import { ArrowUpRight, MapPin } from "lucide-react";
+import {
+  HeroCollage,
+  HeroPixelMosaic,
+} from "@/components/decorative/hero-collage";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { Button } from "@/components/ui/button";
@@ -10,11 +14,12 @@ export function Hero() {
   return (
     <Section
       aria-labelledby="apresentacao"
-      className="grid flex-auto items-center"
+      className="relative grid flex-auto items-center"
     >
+      <HeroPixelMosaic />
       <Container className="grid max-w-7xl! gap-6 lg:grid-cols-2 lg:grid-rows-[1fr_auto_auto_1fr_auto] lg:gap-x-10 xl:gap-x-16">
-        <div className="min-w-0 lg:col-start-1 lg:row-start-2 lg:-translate-x-36">
-          <p className="flex items-center gap-2 font-mono text-base text-secondary ">
+        <div className="min-w-0 lg:col-start-1 lg:row-start-2 lg:translate-x-[clamp(-9rem,calc((80rem-100vw)/2),0rem)]">
+          <p className="flex items-center gap-2 font-mono text-base text-secondary">
             <span aria-hidden="true" className="size-2 shrink-0 bg-primary" />
             {introduction.label}
           </p>
@@ -25,16 +30,18 @@ export function Hero() {
             {introduction.name}
             <span className="text-primary">.</span>
           </h1>
-          <p className="mt-5 max-w-[32ch] font-editorial text-heading font-normal italic ">
+          <p className="mt-5 max-w-[32ch] font-editorial text-heading font-normal italic">
             {introduction.subtitle}
           </p>
         </div>
 
-        <div className="min-w-0 lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:self-center lg:translate-x-24">
-          <HeroPortrait />
+        <div className="min-w-0 lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:translate-x-[clamp(0rem,calc((100vw-84rem)/2),6rem)] lg:self-center">
+          <HeroCollage>
+            <HeroPortrait />
+          </HeroCollage>
         </div>
 
-        <div className="min-w-0 lg:col-start-1 lg:row-start-3 lg:-translate-x-36 lg:w-[650px]">
+        <div className="min-w-0 lg:col-start-1 lg:row-start-3 lg:translate-x-[clamp(-9rem,calc((80rem-100vw)/2),0rem)] min-[100rem]:w-[650px]">
           <p className="max-w-reading font-mono text-lg text-secondary">
             {introduction.description}
           </p>
@@ -42,7 +49,11 @@ export function Hero() {
             <Button disabled aria-describedby="projetos-status" size="lg">
               {introduction.projectsLabel}
             </Button>
-            <ButtonLink href={introduction.githubUrl} variant="secondary" size="lg">
+            <ButtonLink
+              href={introduction.githubUrl}
+              variant="secondary"
+              size="lg"
+            >
               GitHub <ArrowUpRight aria-hidden="true" size={16} />
             </ButtonLink>
           </div>
@@ -54,7 +65,7 @@ export function Hero() {
           </p>
         </div>
 
-        <p className="flex items-center gap-2 font-mono text-caption text-secondary lg:col-start-2 lg:row-start-5 lg:justify-center lg:translate-x-24">
+        <p className="flex items-center gap-2 font-mono text-caption text-secondary lg:col-start-2 lg:row-start-5 lg:translate-x-[clamp(0rem,calc((100vw-84rem)/2),6rem)] lg:justify-center">
           <MapPin aria-hidden="true" size={16} /> {introduction.location}
         </p>
       </Container>

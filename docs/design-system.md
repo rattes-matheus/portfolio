@@ -129,3 +129,22 @@ Use botões para ações e links para destinos. Dê um nome acessível a um bot�
   <TextLink href="https://nextjs.org/docs">Documentação do Next.js</TextLink>
 </Container>
 ```
+
+## Colagem da apresentação
+
+A coluna do retrato usa [HeroCollage](../components/decorative/hero-collage.tsx). A Polaroid permanece em fluxo e reserva a altura da cena antes de o JPEG carregar. As ilustrações são decorativas, usam arquivos locais e são posicionadas em um contexto de empilhamento isolado. A imagem de referência orienta a composição.
+
+| Elemento    | Arquivo em `public/`                                           | Controle       | Largura                      | Rotação                    | Posição                       | Visibilidade |
+| ----------- | -------------------------------------------------------------- | -------------- | ---------------------------- | -------------------------- | ----------------------------- | ------------ |
+| Retrato     | `images/profile_picture.jpeg`                                  | `HeroPortrait` | `max-w-80` e `max-w-[30rem]` | `rotate-2` e `lg:rotate-5` | Em fluxo na coluna do retrato | Todas        |
+| Papel bege  | `illustrations/Papel Antigo Quadriculado em Tons Terrosos.png` | `.paperBeige`  | `--width`                    | `--rotation`               | `--x`, `--y`                  | Todas        |
+| Papel verde | `illustrations/Papel Quadriculado Verde Oliva Vintage.png`     | `.paperGreen`  | `--width`                    | `--rotation`               | `--x`, `--y`                  | Todas        |
+| Terminal    | `illustrations/Terminal Verde com Lista de Interesses.png`     | `.terminal`    | `--width`                    | `--rotation`               | `--x`, `--y`                  | ≥ 1280 px    |
+| Computador  | `illustrations/Computador Vintage em Halftone Retro.png`       | `.computer`    | `--width`                    | `--rotation`               | `--x`, `--bottom`             | Todas        |
+| Nota        | `illustrations/Nota Vintage de Tecnologia em Papel.png`        | `.note`        | `--width`                    | `--rotation`               | `--x`, `--y`                  | ≥ 1280 px    |
+| Microchip   | `illustrations/Ícone de Microchip Verde Oliva.png`             | `.microchip`   | `--width`                    | `--rotation`               | `--x`, `--y`                  | ≥ 1024 px    |
+| Pac-Man     | `illustrations/Ícone pixelado verde com pellets.png`           | `.pacman`      | `--width`                    | `--rotation`               | `--x`, `--y`                  | ≥ 1024 px    |
+| Alienígena  | `illustrations/Alienígena Pixelado Verde Militar.png`          | `.alien`       | `--width`                    | `--rotation`               | `--x`, `--bottom`             | Todas        |
+| Mosaico     | `illustrations/Mosaico Pixelado Verde Oliva.png`               | `.mosaic`      | `--width`                    | `--rotation`               | `--x`, `--bottom` da hero     | ≥ 1920 px    |
+
+Edite [hero-collage.module.css](../components/decorative/hero-collage.module.css) para ajustar as ilustrações. Além das variáveis da tabela, cada classe aceita `--opacity`, `--layer` e `--display`, inclusive dentro das media queries. Os papéis ficam na camada 0, o terminal na 10, o retrato na 20 e os detalhes frontais na 30. O mosaico depende da margem esquerda disponível e fica separado da colagem. Ao mudar a largura de uma imagem, atualize também seu `sizes` em `HeroCollage`.
