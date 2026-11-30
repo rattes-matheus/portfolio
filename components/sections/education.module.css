@@ -25,11 +25,7 @@
 
 .chapter::before,
 .cardLabel::before {
-  flex: none;
-  inline-size: 0.48rem;
-  block-size: 0.48rem;
-  background: var(--primary);
-  content: "";
+  display: none;
 }
 
 .chapter::after {
@@ -80,8 +76,9 @@
 
 .circuitCap {
   flex: none;
-  inline-size: 2.5rem;
-  block-size: 2.5rem;
+  inline-size: 5rem;
+  block-size: 5rem;
+  transform: translate(50px, -8px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -180,7 +177,7 @@
 
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(3rem, 26%);
+  grid-template-columns: minmax(0, 1fr) minmax(3rem, 35%);
   grid-template-rows: 1fr auto;
   align-items: center;
   gap: clamp(0.85rem, 2vw, 1.5rem);
@@ -286,8 +283,8 @@
   position: relative;
   display: grid;
   place-items: center;
-  inline-size: min(100%, 14rem);
-  block-size: clamp(4.5rem, 11vh, 8rem);
+  inline-size: min(100%, 18rem);
+  block-size: clamp(6rem, 16vh, 12rem);
   transition: transform 200ms ease;
 }
 
@@ -304,7 +301,7 @@
   z-index: -1;
   inset-inline-end: 0;
   inset-block-end: 0;
-  inline-size: clamp(5rem, 9vw, 10rem);
+  inline-size: clamp(5rem, 15vw, 18rem);
   opacity: 0.65;
   pointer-events: none;
 }

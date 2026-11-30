@@ -11,7 +11,7 @@ export function TechnologyStack({
   return (
     <section className={styles.stack} aria-labelledby="tecnologias-titulo">
       <ScrollReveal className={headingClassName} direction="fade" delay={105}>
-        <h3 id="tecnologias-titulo">Linguagens &amp; Tecnologias</h3>
+        <h3 id="tecnologias-titulo">Linguagens</h3>
       </ScrollReveal>
       <div className={styles.paperStack}>
         <ScrollReveal
@@ -34,7 +34,7 @@ export function TechnologyStack({
             </div>
             <div className={styles.fileBody}>
               <p className={styles.comment} lang="en">
-                # Programming languages &amp; technologies
+                # Programming languages
               </p>
               <ul className={styles.list}>
                 {technologies.map(({ id, name, description, icon }, index) => (
@@ -61,7 +61,7 @@ export function TechnologyStack({
         </ScrollReveal>
       </div>
       <p className={styles.caption} lang="en">
-        01 / KNOWLEDGE STACK
+        KNOWLEDGE STACK
       </p>
     </section>
   );

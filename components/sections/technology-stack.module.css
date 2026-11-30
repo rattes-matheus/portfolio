@@ -134,9 +134,8 @@
   place-items: center;
   inline-size: var(--icon-size);
   block-size: var(--icon-size);
-  border: 1px solid color-mix(in srgb, var(--primary) 45%, var(--border));
-  border-radius: var(--radius-paper);
-  background: color-mix(in srgb, var(--primary) 8%, transparent);
+  border: none;
+  background: transparent;
 }
 
 .icon img {
@@ -180,11 +179,7 @@
   content: "";
 }
 
-@media (hover: hover) {
-  .technology:hover .icon {
-    background-color: color-mix(in srgb, var(--primary) 17%, transparent);
-  }
-}
+
 
 @media (prefers-reduced-motion: no-preference) {
   .backPaper::after,

@@ -61,6 +61,10 @@
     serif;
 }
 
+.content > p[id$="-description"] {
+  text-align: justify;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .dialog {
     opacity: 0;

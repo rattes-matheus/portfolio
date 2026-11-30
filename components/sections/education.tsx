@@ -114,14 +114,8 @@ function EducationCard({
           <dt>Áreas de conhecimento</dt>
           <dd>{entry.areas.join(" · ")}</dd>
         </div>
-        <div>
-          <dt>Tecnologias relacionadas</dt>
-          <dd>{entry.technologies.join(" · ")}</dd>
-        </div>
       </dl>
-      <div className={styles.modalArt}>
-        <Illustration src={entry.image} />
-      </div>
+      
     </DetailDialog>
   );
 }
@@ -139,7 +133,7 @@ export function Education({ className }: { className: string }) {
             <h2 id="formacao-titulo" className={styles.title}>
               Formação<span>.</span>
             </h2>
-            <p>Conhecimento, habilidades e constante evolução.</p>
+            <p>Conhecimento e habilidades</p>
           </ScrollReveal>
           <EducationCircuit />
         </div>
