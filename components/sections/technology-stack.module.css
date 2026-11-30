@@ -1,5 +1,6 @@
 .stack {
   --icon-size: clamp(1.85rem, 2.3vw, 2.5rem);
+  --logo-size: clamp(1.75rem, 1.4rem + 0.65vw, 2.125rem);
   --paper-padding: clamp(0.8rem, 1.5vw, 1.5rem);
   --paper-rotation: 1.6deg;
 
@@ -30,9 +31,13 @@
 .backPaper span {
   position: absolute;
   inset: 0;
-  border: 1px solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--primary) 45%, var(--border));
   border-radius: var(--radius-paper);
   background: color-mix(in srgb, var(--border) 68%, var(--surface));
+  background-image: url("/illustrations/Papel Antigo Quadriculado em Tons Terrosos.png");
+  background-position: center;
+  background-size: 120% 120%;
+  background-blend-mode: multiply;
   transform: translateX(0.35rem) rotate(var(--paper-rotation));
   content: "";
 }
@@ -51,7 +56,7 @@
 .file {
   display: grid;
   grid-template-rows: auto 1fr;
-  border: 1px solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--primary) 45%, var(--border));
   border-radius: var(--radius-paper);
   background: color-mix(in srgb, var(--surface) 36%, var(--background));
   box-shadow: 0 2px 6px var(--paper-shadow);
@@ -111,6 +116,11 @@
   align-self: center;
 }
 
+.list li + li {
+  border-block-start: 1px solid
+    color-mix(in srgb, var(--primary) 22%, transparent);
+}
+
 .technology {
   display: grid;
   grid-template-columns: var(--icon-size) minmax(0, 1fr);
@@ -120,15 +130,19 @@
 }
 
 .icon {
+  display: grid;
+  place-items: center;
   inline-size: var(--icon-size);
   block-size: var(--icon-size);
-  border: 1px solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--primary) 45%, var(--border));
   border-radius: var(--radius-paper);
   background: color-mix(in srgb, var(--primary) 8%, transparent);
-  color: var(--primary);
-  fill: currentColor;
-  font-size: 14px;
-  font-weight: 700;
+}
+
+.icon img {
+  inline-size: min(var(--logo-size), 100%);
+  block-size: min(var(--logo-size), 100%);
+  object-fit: contain;
 }
 
 .name {
@@ -144,15 +158,31 @@
 }
 
 .caption {
-  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.35rem, 1vw, 0.85rem);
   padding-block-start: 0.4rem;
   text-align: center;
+}
+
+.caption::before,
+.caption::after {
+  flex: 0 1 4.75rem;
+  block-size: 0.25rem;
+  background:
+    radial-gradient(circle closest-side, var(--primary) 70%, transparent) left
+      center / 0.25rem 100% no-repeat,
+    radial-gradient(circle closest-side, var(--primary) 70%, transparent) right
+      center / 0.25rem 100% no-repeat,
+    linear-gradient(var(--primary), var(--primary)) center / 100% 1px no-repeat;
+  opacity: 0.7;
+  content: "";
 }
 
 @media (hover: hover) {
   .technology:hover .icon {
     background-color: color-mix(in srgb, var(--primary) 17%, transparent);
-    color: var(--primary-hover);
   }
 }
 
@@ -164,9 +194,11 @@
   }
 
   .icon {
-    transition:
-      background-color 220ms ease,
-      color 220ms ease;
+    transition: background-color 220ms ease;
+  }
+
+  .icon img {
+    transition: transform 220ms ease;
   }
 
   .cursor {
@@ -181,6 +213,10 @@
 
   .paperStack:hover .backPaper span {
     transform: translateX(-0.32rem) rotate(calc(-0.85 * var(--paper-rotation)));
+  }
+
+  .technology:hover .icon img {
+    transform: scale(1.08);
   }
 
   .technology:hover {

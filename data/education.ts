@@ -9,11 +9,12 @@ export type EducationEntry = {
   description: string;
   areas: readonly string[];
   technologies: readonly string[];
-  image?: string;
+  image: string;
 };
 
 export const academicEducation: EducationEntry = {
   id: "redes",
+  image: "/illustrations/Rede Vintage de Dispositivos Conectados.png",
   label: "Formação acadêmica",
   title: "Redes de Computadores",
   institution: "UFCI-MG",
@@ -28,8 +29,9 @@ export const academicEducation: EducationEntry = {
 export const scientificExperience: readonly EducationEntry[] = [
   {
     id: "estatistica",
+    image: "/illustrations/Gráficos Vintage em Verde Oliva.png",
     label: "IC_01 / Voluntário",
-    title: "Estatística & Dados",
+    title: "Estatística e Dados",
     subtitle: "Iniciação Científica",
     period: "1 ano",
     summary: "Pesquisa, análise estatística e linguagem R.",
@@ -40,8 +42,9 @@ export const scientificExperience: readonly EducationEntry[] = [
   },
   {
     id: "seguranca",
+    image: "/illustrations/Cadeado Cibernético em Microchip Retro.png",
     label: "IC_02 / Voluntário",
-    title: "Segurança & ROP",
+    title: "Segurança e ROP",
     subtitle: "Iniciação Científica",
     period: "1 ano",
     summary: "Segurança de software e reutilização de código.",

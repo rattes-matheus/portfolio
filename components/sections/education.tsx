@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarDays } from "lucide-react";
+import { ArrowRight, CalendarDays, GraduationCap } from "lucide-react";
 import Image from "next/image";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
@@ -12,15 +12,51 @@ import {
 import styles from "./education.module.css";
 import { TechnologyStack } from "./technology-stack";
 
-function Illustration({ src }: { src?: string }) {
+function Illustration({ src }: { src: string }) {
   return (
     <span className={styles.illustration} aria-hidden="true">
-      {src ? (
-        <Image src={src} alt="" fill sizes="(max-width: 40rem) 110px, 224px" />
-      ) : (
-        <span className={styles.placeholder} />
-      )}
+      <Image
+        src={src}
+        alt=""
+        fill
+        sizes="(max-width: 40rem) 110px, (max-width: 86rem) 160px, 224px"
+      />
     </span>
+  );
+}
+
+function EducationCircuit() {
+  return (
+    <ScrollReveal
+      className={styles.circuit}
+      direction="fade"
+      duration={800}
+      aria-hidden="true"
+    >
+      <svg
+        viewBox="0 0 680 36"
+        preserveAspectRatio="none"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path
+          className={styles.circuitTrace}
+          vectorEffect="non-scaling-stroke"
+          pathLength={100}
+          d="M1 34 19 26h66l17 9h108l14-11h320l22-6h114"
+        />
+        <path
+          className={styles.circuitTrace}
+          vectorEffect="non-scaling-stroke"
+          pathLength={100}
+          d="m218 35 14-11m-6 11 14-11m-6 11 14-11"
+        />
+      </svg>
+      <GraduationCap className={styles.circuitCap} strokeWidth={1.5} />
+    </ScrollReveal>
   );
 }
 
@@ -98,15 +134,15 @@ export function Education({ className }: { className: string }) {
       className={`${className} ${styles.section}`}
     >
       <Container className={styles.container}>
-        <ScrollReveal className={styles.chapter} direction="fade">
-          <span>Formação</span>
-        </ScrollReveal>
-        <ScrollReveal as="header" className={styles.intro} delay={75}>
-          <h2 id="formacao-titulo" className={styles.title}>
-            Formação<span>.</span>
-          </h2>
-          <p>Conhecimento, habilidades e constante evolução.</p>
-        </ScrollReveal>
+        <div className={styles.introRow}>
+          <ScrollReveal as="header" className={styles.intro} delay={75}>
+            <h2 id="formacao-titulo" className={styles.title}>
+              Formação<span>.</span>
+            </h2>
+            <p>Conhecimento, habilidades e constante evolução.</p>
+          </ScrollReveal>
+          <EducationCircuit />
+        </div>
 
         <div className={styles.columns}>
           <div className={styles.timeline}>
@@ -120,11 +156,12 @@ export function Education({ className }: { className: string }) {
               <EducationCard entry={academicEducation} academic />
             </ScrollReveal>
             <ScrollReveal
-              className={styles.chapter}
+              className={`${styles.chapter} ${styles.researchChapter}`}
               direction="fade"
               delay={235}
             >
               <h3>Experiência científica</h3>
+              <span className={styles.chapterTraces} aria-hidden="true" />
             </ScrollReveal>
             <div className={styles.research}>
               {scientificExperience.map((entry, index) => (
@@ -137,6 +174,19 @@ export function Education({ className }: { className: string }) {
           <TechnologyStack headingClassName={styles.chapter} />
         </div>
       </Container>
+      <ScrollReveal
+        className={styles.mosaic}
+        direction="fade"
+        aria-hidden="true"
+      >
+        <Image
+          src="/illustrations/Mosaico Pixelado Verde Oliva.png"
+          alt=""
+          width={1774}
+          height={887}
+          sizes="160px"
+        />
+      </ScrollReveal>
     </Section>
   );
 }

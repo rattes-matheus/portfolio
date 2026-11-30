@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { technologies } from "@/data/technologies";
 import styles from "./technology-stack.module.css";
@@ -40,15 +41,9 @@ export function TechnologyStack({
                   <li key={id}>
                     <ScrollReveal delay={250 + index * 55} distance={7}>
                       <div className={styles.technology}>
-                        <svg
-                          className={styles.icon}
-                          aria-hidden="true"
-                          viewBox="0 0 32 32"
-                        >
-                          <text x="16" y="16" dy=".35em" textAnchor="middle">
-                            {icon}
-                          </text>
-                        </svg>
+                        <span className={styles.icon}>
+                          <Image src={icon} alt="" width={34} height={34} />
+                        </span>
                         <div>
                           <p className={styles.name}>{name}</p>
                           <p className={styles.description}>{description}</p>
