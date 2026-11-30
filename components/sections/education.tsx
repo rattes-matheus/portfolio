@@ -10,6 +10,7 @@ import {
   type EducationEntry,
 } from "@/data/education";
 import styles from "./education.module.css";
+import { TechnologyStack } from "./technology-stack";
 
 function Illustration({ src }: { src?: string }) {
   return (
@@ -30,10 +31,6 @@ function EducationCard({
   entry: EducationEntry;
   academic?: boolean;
 }) {
-  const title = entry.institution
-    ? `${entry.title} – ${entry.institution}`
-    : entry.title;
-
   return (
     <DetailDialog
       label={entry.label}
@@ -51,8 +48,9 @@ function EducationCard({
         <>
           <span className={styles.cardCopy}>
             <span className={styles.cardLabel}>{entry.label}</span>
-            <span className={styles.cardTitle}>{title}</span>
+            <span className={styles.cardTitle}>{entry.title}</span>
             <span className={styles.subtitle}>
+              {entry.institution && <>{entry.institution} · </>}
               {entry.subtitle}
               {!academic && ` · ${entry.period}`}
             </span>
@@ -110,26 +108,33 @@ export function Education({ className }: { className: string }) {
           <p>Conhecimento, habilidades e constante evolução.</p>
         </ScrollReveal>
 
-        <div className={styles.timeline}>
-          <ScrollReveal
-            className={styles.rail}
-            aria-hidden="true"
-            direction="fade"
-            delay={120}
-          />
-          <ScrollReveal delay={175}>
-            <EducationCard entry={academicEducation} academic />
-          </ScrollReveal>
-          <ScrollReveal className={styles.chapter} direction="fade" delay={235}>
-            <h3>Experiência científica</h3>
-          </ScrollReveal>
-          <div className={styles.research}>
-            {scientificExperience.map((entry, index) => (
-              <ScrollReveal key={entry.id} delay={300 + index * 85}>
-                <EducationCard entry={entry} />
-              </ScrollReveal>
-            ))}
+        <div className={styles.columns}>
+          <div className={styles.timeline}>
+            <ScrollReveal
+              className={styles.rail}
+              aria-hidden="true"
+              direction="fade"
+              delay={120}
+            />
+            <ScrollReveal delay={175}>
+              <EducationCard entry={academicEducation} academic />
+            </ScrollReveal>
+            <ScrollReveal
+              className={styles.chapter}
+              direction="fade"
+              delay={235}
+            >
+              <h3>Experiência científica</h3>
+            </ScrollReveal>
+            <div className={styles.research}>
+              {scientificExperience.map((entry, index) => (
+                <ScrollReveal key={entry.id} delay={300 + index * 85}>
+                  <EducationCard entry={entry} />
+                </ScrollReveal>
+              ))}
+            </div>
           </div>
+          <TechnologyStack headingClassName={styles.chapter} />
         </div>
       </Container>
     </Section>
