@@ -14,39 +14,42 @@ export function HeaderNavigation() {
   const [activeSection, setActiveSection] = useState("inicio");
 
   useEffect(() => {
-    if (pathname !== "/" || typeof IntersectionObserver === "undefined") return;
+    if (pathname !== "/") return;
 
-    const about = document.getElementById("sobre");
-    if (!about) return;
+    const sections = navigation
+      .filter(({ available }) => available)
+      .map(({ section }) => document.getElementById(section))
+      .filter((section) => section !== null);
 
-    let observer: IntersectionObserver | undefined;
+    let frame: number | undefined;
 
-    function observeSection(section: HTMLElement) {
-      observer?.disconnect();
-
-      const height = document.documentElement.clientHeight;
-      // Keep the observation line reachable when Sobre is shorter than the viewport.
-      const line = Math.max(
-        Math.floor(height * 0.4),
-        height - section.offsetHeight + 1,
-      );
-      observer = new IntersectionObserver(
-        ([entry]) =>
-          setActiveSection(entry.isIntersecting ? "sobre" : "inicio"),
-        { rootMargin: `-${line}px 0px -${height - line - 1}px 0px` },
-      );
-      observer.observe(section);
+    function updateActiveSection() {
+      frame = undefined;
+      const readingLine = document.documentElement.clientHeight * 0.4;
+      let active = "inicio";
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= readingLine) {
+          active = section.id;
+        }
+      }
+      setActiveSection(active);
     }
 
-    const refresh = () => observeSection(about);
-    const resizeObserver = new ResizeObserver(refresh);
-    resizeObserver.observe(about);
-    window.addEventListener("resize", refresh);
+    function scheduleUpdate() {
+      frame ??= window.requestAnimationFrame(updateActiveSection);
+    }
+
+    const resizeObserver = new ResizeObserver(scheduleUpdate);
+    sections.forEach((section) => resizeObserver.observe(section));
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    scheduleUpdate();
 
     return () => {
-      window.removeEventListener("resize", refresh);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
       resizeObserver.disconnect();
-      observer?.disconnect();
+      if (frame !== undefined) window.cancelAnimationFrame(frame);
     };
   }, [pathname]);
 

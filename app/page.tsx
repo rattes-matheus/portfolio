@@ -1,5 +1,6 @@
 import { Playfair_Display } from "next/font/google";
 import { About } from "@/components/sections/about";
+import { Education } from "@/components/sections/education";
 import { Hero } from "@/components/sections/hero";
 
 const playfair = Playfair_Display({
@@ -14,6 +15,7 @@ export default function Home() {
     <>
       <Hero />
       <About className={playfair.variable} />
+      <Education className={playfair.variable} />
     </>
   );
 }
