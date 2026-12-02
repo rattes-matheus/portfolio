@@ -6,7 +6,6 @@ import {
 import styles from "@/components/decorative/hero-collage.module.css";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
-import { Button } from "@/components/ui/button";
 import { ButtonLink } from "@/components/ui/button-link";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { introduction } from "@/data/portfolio";
@@ -82,9 +81,9 @@ export function Hero() {
             {introduction.description}
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-3 font-mono">
-            <Button disabled aria-describedby="projetos-status" size="lg">
+            <ButtonLink href="#projetos" size="lg">
               {introduction.projectsLabel}
-            </Button>
+            </ButtonLink>
             <ButtonLink
               href={introduction.githubUrl}
               variant="secondary"
@@ -93,12 +92,6 @@ export function Hero() {
               GitHub <ArrowUpRight aria-hidden="true" size={16} />
             </ButtonLink>
           </div>
-          <p
-            id="projetos-status"
-            className="mt-2 font-mono text-caption text-secondary"
-          >
-            Projetos em breve.
-          </p>
         </ScrollReveal>
 
         <ScrollReveal

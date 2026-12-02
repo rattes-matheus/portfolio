@@ -6,7 +6,7 @@ export const navigation: ReadonlyArray<{
   { label: "Início", section: "inicio", available: true },
   { label: "Sobre", section: "sobre", available: true },
   { label: "Formação", section: "formacao", available: true },
-  { label: "Projetos", section: "projetos" },
+  { label: "Projetos", section: "projetos", available: true },
   { label: "Contato", section: "contato" },
 ];
 

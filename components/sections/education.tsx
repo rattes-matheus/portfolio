@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { DetailDialog } from "@/components/ui/detail-dialog";
+import headingStyles from "@/components/ui/editorial-heading.module.css";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import {
   academicEducation,
@@ -115,7 +116,6 @@ function EducationCard({
           <dd>{entry.areas.join(" · ")}</dd>
         </div>
       </dl>
-      
     </DetailDialog>
   );
 }
@@ -129,8 +129,12 @@ export function Education({ className }: { className: string }) {
     >
       <Container className={styles.container}>
         <div className={styles.introRow}>
-          <ScrollReveal as="header" className={styles.intro} delay={75}>
-            <h2 id="formacao-titulo" className={styles.title}>
+          <ScrollReveal
+            as="header"
+            className={`${styles.intro} ${headingStyles.intro}`}
+            delay={75}
+          >
+            <h2 id="formacao-titulo" className={headingStyles.title}>
               Formação<span>.</span>
             </h2>
             <p>Conhecimento e habilidades</p>

@@ -1,0 +1,18 @@
+.intro {
+  font:
+    italic 500 clamp(1.05rem, 0.9rem + 0.75vw, 1.65rem) / 1.35
+      var(--font-playfair),
+    Georgia,
+    serif;
+}
+
+.title {
+  font-size: clamp(2.9rem, 1.7rem + 3.75vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+
+.title span {
+  color: var(--primary);
+}
