@@ -1,13 +1,4 @@
-import {
-  ArrowRight,
-  ArrowUpRight,
-  ChartNoAxesCombined,
-  Database,
-  Network,
-  PanelsTopLeft,
-  ShieldCheck,
-  Terminal,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight, Bus, Car, CodeXml } from "lucide-react";
 import Image from "next/image";
 import { Button, buttonClassName } from "@/components/ui/button";
 import { ButtonLink } from "@/components/ui/button-link";
@@ -18,14 +9,7 @@ import {
 import type { Project } from "@/data/projects";
 import styles from "./projects.module.css";
 
-const illustrations = {
-  security: ShieldCheck,
-  statistics: ChartNoAxesCombined,
-  network: Network,
-  automation: Terminal,
-  web: PanelsTopLeft,
-  data: Database,
-};
+const illustrations = { car: Car, code: CodeXml, bus: Bus };
 
 function GitHubAction({ githubUrl }: Pick<Project, "githubUrl">) {
   const content = (
@@ -131,7 +115,7 @@ export function ProjectCard({
             <dd>{project.technologies.join(" · ")}</dd>
           </div>
           <div>
-            <dt>Principais funcionalidades</dt>
+            <dt>Principais características</dt>
             <dd>
               <ul>
                 {project.features.map((feature) => (

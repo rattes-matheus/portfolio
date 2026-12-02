@@ -46,7 +46,7 @@ export function DetailDialog({
 }: {
   title: string;
   label: string;
-  description: string;
+  description: string | readonly string[];
   metadata?: ReactNode;
   children: ReactNode;
 } & DialogTriggers) {
@@ -111,7 +111,15 @@ export function DetailDialog({
             {title}
           </h3>
           {metadata}
-          <p id={`${id}-description`}>{description}</p>
+          {typeof description === "string" ? (
+            <p id={`${id}-description`}>{description}</p>
+          ) : (
+            <div id={`${id}-description`} className={styles.paragraphs}>
+              {description.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          )}
           {children}
         </div>
       </dialog>

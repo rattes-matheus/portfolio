@@ -65,6 +65,12 @@
   text-align: justify;
 }
 
+.paragraphs {
+  display: grid;
+  gap: 0.85rem;
+  text-align: justify;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .dialog {
     opacity: 0;

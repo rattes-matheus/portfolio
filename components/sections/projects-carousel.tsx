@@ -185,6 +185,14 @@ export function ProjectsCarousel({
         </ScrollReveal>
       </div>
       <Container className={styles.footer}>
+        <span className={styles.footerDecorationLeft} aria-hidden="true">
+          <Image
+             src="/illustrations/Ícone de Código com Linha Retro.png"
+             alt=""
+             width={400}
+             height={200}
+          />
+        </span>
         <div
           className={styles.pagination}
           role="group"

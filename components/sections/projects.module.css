@@ -29,21 +29,37 @@
   pointer-events: none;
 }
 
-.footerDecoration {
+.footerDecoration,
+.footerDecorationLeft {
   display: grid;
-  flex: none;
   place-items: center;
-  inline-size: clamp(1rem, 12vw, 12rem);
-  color: var(--primary);
-  opacity: 0.55;
+  inline-size: clamp(8rem, 16vw, 18rem);
+  opacity: 0.85;
   pointer-events: none;
+  align-self: center;
+  grid-row: 1;
 }
 
-.introDecoration svg,
-.footerDecoration svg {
-  inline-size: 58%;
-  block-size: auto;
+.footerDecoration {
+  grid-column: 3;
+  justify-self: end;
+  transform: translateX(3rem);
 }
+
+.footerDecorationLeft {
+  grid-column: 1;
+  justify-self: start;
+  transform: translateX(-3rem);
+}
+
+.footerDecoration img,
+.footerDecorationLeft img {
+  inline-size: 100%;
+  block-size: auto;
+  object-fit: contain;
+}
+
+
 
 .band {
   border-block: 1px solid var(--border);
