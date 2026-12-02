@@ -1,4 +1,4 @@
-import { CodeXml } from "lucide-react";
+import Image from "next/image";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import headingStyles from "@/components/ui/editorial-heading.module.css";
@@ -21,7 +21,12 @@ export function Projects({ className }: { className: string }) {
           distance={10}
         >
           <span className={styles.introDecoration} aria-hidden="true">
-            <CodeXml strokeWidth={1.35} />
+            <Image
+              src="/illustrations/Disquetes Retrô Verde-Oliva.png"
+              alt=""
+              width={200}
+              height={200}
+          />
           </span>
           <div>
             <h2 id="projetos-titulo" className={headingStyles.title}>

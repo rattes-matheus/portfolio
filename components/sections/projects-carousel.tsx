@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, Workflow } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import Image from "next/image";
 import {
   useId,
   useRef,
@@ -207,7 +208,12 @@ export function ProjectsCarousel({
             : `Projetos ${first + 1} a ${end} de ${projects.length}`}
         </p>
         <span className={styles.footerDecoration} aria-hidden="true">
-          <Workflow strokeWidth={1.35} />
+          <Image
+            src="/illustrations/Lâmpada Retrô com Linha Verde.png"
+            alt=""
+            width={200}
+            height={200}
+        />
         </span>
       </Container>
     </div>

@@ -1,12 +1,11 @@
 .section {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  align-content: center;
-  min-block-size: calc(100dvh - var(--site-header-offset));
-  scroll-margin-block-start: var(--site-header-offset);
-  padding-block: clamp(1.75rem, 4vh, 3.5rem) clamp(1.75rem, 4vh, 3rem);
+  align-content: start;
+  min-block-size: 100dvh;
+  scroll-margin-block-start: -1;
+  padding-block: calc(var(--site-header-offset) + 1rem) 5rem;
 }
-
 .introContainer {
   max-inline-size: 112rem;
 }
@@ -20,12 +19,21 @@
   text-align: end;
 }
 
-.introDecoration,
+.introDecoration {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: clamp(5rem, 12vw, 12rem);
+  color: var(--primary);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
 .footerDecoration {
   display: grid;
   flex: none;
   place-items: center;
-  inline-size: clamp(3rem, 9vw, 8rem);
+  inline-size: clamp(1rem, 12vw, 12rem);
   color: var(--primary);
   opacity: 0.55;
   pointer-events: none;
@@ -49,7 +57,8 @@
   gap: clamp(0.25rem, 1.5vw, 1.5rem);
   max-inline-size: 112rem;
   margin-inline: auto;
-  padding: clamp(1.15rem, 4vh, 2.75rem) clamp(0.4rem, 2.4vw, 2.5rem);
+  padding: clamp(1.5rem, 6vh, 4.5rem)
+         clamp(0.4rem, 2.4vw, 2.5rem);
 }
 
 .viewport {
@@ -94,7 +103,7 @@
   display: grid;
   place-items: center;
   inline-size: 100%;
-  aspect-ratio: 1.9;
+  aspect-ratio: 1.4;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-button);
