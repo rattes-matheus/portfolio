@@ -114,16 +114,6 @@ export function ProjectCard({
             <dt>Tecnologias utilizadas</dt>
             <dd>{project.technologies.join(" · ")}</dd>
           </div>
-          <div>
-            <dt>Principais características</dt>
-            <dd>
-              <ul>
-                {project.features.map((feature) => (
-                  <li key={feature}>{feature}</li>
-                ))}
-              </ul>
-            </dd>
-          </div>
         </dl>
         <div>
           <GitHubAction githubUrl={project.githubUrl} />
