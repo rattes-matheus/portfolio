@@ -20,7 +20,6 @@ export const projects: readonly Project[] = [
     description: [
       "O Car Station foi desenvolvido em equipe durante o início da minha formação técnica em Redes de Computadores, como primeiro trabalho da disciplina de Programação Web. O projeto teve como propósito introduzir os fundamentos do desenvolvimento de websites, proporcionando meu primeiro contato prático com a estruturação de páginas utilizando HTML e sua estilização com CSS.",
       "A proposta consistiu na criação de um portal dedicado ao universo automobilístico, reunindo conteúdos sobre marcas, motores, categorias de veículos e competições automobilísticas.",
-      "Durante o desenvolvimento, contribuí diretamente para a construção da página principal, das páginas de marcas e corridas, além da estilização e implementação de pequenas interações com JavaScript.",
       "Essa experiência representou um importante ponto de partida na minha trajetória com programação web, permitindo desenvolver habilidades técnicas, criatividade e colaboração em equipe.",
     ],
     objectives: ["Praticar os fundamentos da programação web com HTML e CSS."],
@@ -33,6 +32,8 @@ export const projects: readonly Project[] = [
       "Desenvolvimento colaborativo.",
     ],
     illustration: "car",
+    image: "/images/Menu de Seleção Automotiva.png",
+    githubUrl: "https://github.com/M1GU1lL1M/carros",
   },
   {
     id: "laboratorio-lp",
@@ -58,6 +59,8 @@ export const projects: readonly Project[] = [
       "Desenvolvimento de testes unitários.",
     ],
     illustration: "code",
+    image: "/images/IDE Java com Diagrama de Pilha.png",
+    githubUrl: "https://github.com/rattes-matheus/LP",
   },
   {
     id: "campimove",
@@ -69,7 +72,6 @@ export const projects: readonly Project[] = [
       "O projeto surgiu como uma oportunidade de aplicar, em um cenário prático, os conhecimentos adquiridos na linguagem Java, integrando o desenvolvimento de back-end com a construção de interfaces web e a utilização de bancos de dados relacionais.",
       "A aplicação foi estruturada utilizando Spring Boot no back-end, Next.js e TypeScript no front-end, PostgreSQL para persistência de dados e Docker para a organização do ambiente de execução.",
       "Entre suas funcionalidades estão a consulta de horários de ônibus, o gerenciamento de transportes alternativos, a autenticação de usuários, a comunicação entre passageiros e motoristas, o registro de ocorrências e a administração de recursos do sistema.",
-      "Minha participação envolveu funcionalidades relacionadas ao cadastro de transportes alternativos e ônibus institucionais, à verificação de contas por e-mail, à denúncia de usuários e à listagem de usuários cadastrados.",
       "Além do aprofundamento técnico, o CampiMove proporcionou uma experiência mais próxima do desenvolvimento de software em equipe, envolvendo levantamento de requisitos, definição de regras de negócio, elaboração de casos de uso e organização das atividades em sprints.",
     ],
     objectives: [
@@ -78,15 +80,12 @@ export const projects: readonly Project[] = [
     technologies: [
       "Java 21",
       "Spring Boot",
-      "Spring Security",
       "Next.js",
       "React",
       "TypeScript",
       "Tailwind CSS",
       "PostgreSQL",
-      "Flyway",
       "Docker e Docker Compose",
-      "Maven",
     ],
     features: [
       "Arquitetura full-stack.",
@@ -100,6 +99,7 @@ export const projects: readonly Project[] = [
       "Ambiente de execução conteinerizado.",
     ],
     illustration: "bus",
+    image: "/images/Painel Moderno do CampiMove.png",
     githubUrl: "https://github.com/rattes-matheus/CampiMove",
   },
 ];

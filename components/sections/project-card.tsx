@@ -61,7 +61,11 @@ export function ProjectCard({
   const Placeholder = illustrations[project.illustration];
 
   return (
-    <article className={styles.project} inert={!visible}>
+    <article
+      className={styles.project}
+      data-project={project.id}
+      inert={!visible}
+    >
       <h3 className={styles.projectTitle}>{project.title}</h3>
       <DetailDialog
         title={project.title}
@@ -74,13 +78,15 @@ export function ProjectCard({
               aria-label={`Ver detalhes de ${project.title}`}
             >
               {project.image ? (
-                <Image
-                  src={project.image}
-                  alt=""
-                  fill
-                  sizes="(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 80vw"
-                  draggable={false}
-                />
+                <span className={styles.illustrationFrame}>
+                  <Image
+                    src={project.image}
+                    alt=""
+                    fill
+                    sizes="(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 80vw"
+                    draggable={false}
+                  />
+                </span>
               ) : (
                 <Placeholder
                   className={styles.placeholderIcon}
