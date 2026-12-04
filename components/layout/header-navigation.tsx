@@ -89,10 +89,11 @@ export function HeaderNavigation() {
         aria-label="Navegação principal"
         className={`pointer-events-auto mt-2 max-h-[calc(100dvh-5rem)] min-w-48 overflow-y-auto rounded-3xl border border-border bg-surface p-2.5 font-mono text-caption shadow-paper lg:mt-0 lg:block lg:rounded-full ${open ? "block" : "hidden"}`}
       >
-        <ul className="grid gap-1 lg:flex lg:items-center lg:gap-2">
+        <ul className="grid gap-1 lg:flex lg:items-center xl:gap-2">
           {navigation.map(({ label, section, available }) => {
             const active = pathname === "/" && section === activeSection;
-            const itemClass = "flex min-h-11 items-center rounded-full px-4";
+            const itemClass =
+              "flex min-h-11 items-center rounded-full px-4 lg:px-3 xl:px-4";
 
             return (
               <li key={label}>

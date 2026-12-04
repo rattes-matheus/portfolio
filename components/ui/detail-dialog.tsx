@@ -42,12 +42,14 @@ export function DetailDialog({
   triggerClassName,
   triggers,
   metadata,
+  className = "",
   children,
 }: {
   title: string;
   label: string;
   description: string | readonly string[];
   metadata?: ReactNode;
+  className?: string;
   children: ReactNode;
 } & DialogTriggers) {
   const id = useId();
@@ -82,7 +84,7 @@ export function DetailDialog({
         ref={dialog}
         id={id}
         data-portfolio-dialog=""
-        className={`paper-texture ${styles.dialog}`}
+        className={`paper-texture ${styles.dialog} ${className}`}
         aria-labelledby={`${id}-title`}
         aria-describedby={`${id}-description`}
         onClose={() => opener.current?.focus({ preventScroll: true })}
