@@ -1,0 +1,394 @@
+.section {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-block-size: 100dvh;
+  padding-block: calc(var(--site-header-offset) + 0.5rem)
+    clamp(2.75rem, 5vh, 3.75rem);
+}
+
+.container {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: clamp(1rem, 2.75vh, 2rem);
+  max-inline-size: 112rem;
+  min-inline-size: 0;
+}
+
+.headingRule {
+  inline-size: clamp(4rem, 13vw, 12rem);
+  block-size: 2px;
+  margin-block-start: 0.75rem;
+  background: var(--primary);
+}
+
+.network {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 8% 92%;
+  grid-template-rows: 28% repeat(5, 14.4%);
+  align-self: center;
+  inline-size: 100%;
+  max-inline-size: 31rem;
+  block-size: 42rem;
+  margin-inline: auto;
+}
+
+.computer {
+  position: relative;
+  z-index: 2;
+  grid-area: 1 / 1 / 2 / -1;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.computer img {
+  inline-size: min(100%, 16rem);
+  block-size: auto;
+}
+
+:global(.dark) .computer img {
+  filter: brightness(0.87) saturate(0.85);
+}
+
+.card {
+  position: relative;
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.6rem, 1.45vw, 1.4rem);
+  min-inline-size: 0;
+  margin-block: 0.35rem;
+  padding-block: 0.5rem;
+  padding-inline: clamp(0.7rem, 1.6vw, 1.6rem) clamp(2rem, 3vw, 3.1rem);
+  border: 1px solid color-mix(in srgb, var(--primary) 70%, var(--border));
+  border-radius: var(--radius-button);
+  background: color-mix(in srgb, var(--surface) 45%, transparent);
+  box-shadow: 0 2px 6px var(--paper-shadow);
+}
+
+.card::after {
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline-end: -1px;
+  inline-size: clamp(1rem, 1.85vw, 1.65rem);
+  aspect-ratio: 1;
+  border-start-end-radius: var(--radius-button);
+  background: var(--primary);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  content: "";
+}
+
+.card:hover,
+.card:focus-visible {
+  border-color: var(--primary);
+  background: var(--surface-hover);
+  box-shadow: 0 6px 16px var(--paper-shadow);
+}
+
+.iconFrame {
+  padding-inline-end: clamp(0.6rem, 1.45vw, 1.4rem);
+  border-inline-end: 1px solid var(--border);
+}
+
+.icon {
+  inline-size: clamp(1.65rem, 3vw, 3.1rem);
+  block-size: auto;
+  color: var(--primary);
+}
+
+.cardCopy {
+  display: grid;
+  gap: 0.25rem;
+  overflow-wrap: anywhere;
+}
+
+.name {
+  font:
+    700 clamp(1.2rem, 1rem + 0.8vw, 1.9rem) / 1.1 var(--font-playfair),
+    Georgia,
+    serif;
+}
+
+.description {
+  color: var(--secondary);
+  font:
+    clamp(0.75rem, 0.69rem + 0.3vw, 0.95rem) / 1.4 var(--font-geist-mono),
+    monospace;
+}
+
+.externalIcon {
+  position: absolute;
+  inset-block-start: clamp(0.6rem, 1.1vw, 1rem);
+  inset-inline-end: clamp(0.65rem, 1.3vw, 1.25rem);
+  inline-size: clamp(0.9rem, 1.35vw, 1.2rem);
+  block-size: auto;
+  color: var(--primary);
+}
+
+.card:not([href]) .externalIcon {
+  opacity: 0.58;
+}
+
+.connections {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  color: var(--primary);
+  pointer-events: none;
+}
+
+.wide {
+  display: none;
+}
+
+.trace {
+  stroke-width: 1.5;
+  stroke-dasharray: 4 5;
+  opacity: 0.65;
+}
+
+.node {
+  stroke-width: 7;
+}
+
+.packet {
+  stroke-width: 3.5;
+  stroke-dasharray: 0.01 100;
+  opacity: 0;
+}
+
+.network:has(.card[data-channel="email"]:is(:hover, :focus-visible))
+  g[data-channel="email"],
+.network:has(.card[data-channel="linkedin"]:is(:hover, :focus-visible))
+  g[data-channel="linkedin"],
+.network:has(.card[data-channel="github"]:is(:hover, :focus-visible))
+  g[data-channel="github"],
+.network:has(.card[data-channel="whatsapp"]:is(:hover, :focus-visible))
+  g[data-channel="whatsapp"],
+.network:has(.card[data-channel="instagram"]:is(:hover, :focus-visible))
+  g[data-channel="instagram"] {
+  .trace {
+    stroke-width: 2.5;
+    opacity: 1;
+  }
+}
+
+.availability {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.35rem, 2vw, 1.5rem);
+}
+
+.availability::before,
+.availability::after {
+  flex: 0 1 8rem;
+  block-size: 1px;
+  background: var(--primary);
+  content: "";
+}
+
+.availability p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.55rem clamp(0.75rem, 2vw, 1.5rem);
+  border: 1px solid var(--primary);
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--surface) 45%, transparent);
+  box-shadow: 0 2px 6px var(--paper-shadow);
+  font:
+    500 clamp(0.7rem, 0.64rem + 0.28vw, 0.9rem) / 1.4 var(--font-geist-mono),
+    monospace;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.statusDot {
+  flex: none;
+  inline-size: 0.6rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.section::before,
+.section::after {
+  position: absolute;
+  z-index: -1;
+  inset-block-end: 1.2rem;
+  inline-size: 1em;
+  aspect-ratio: 1;
+  background: currentColor;
+  box-shadow:
+    1em 1em,
+    2em 2em,
+    3em 1em,
+    4em 2em,
+    2em 0 color-mix(in srgb, currentColor 55%, transparent);
+  color: var(--primary);
+  font-size: clamp(0.24rem, 0.8vw, 0.75rem);
+  opacity: 0.6;
+  pointer-events: none;
+  content: "";
+}
+
+.section::before {
+  inset-inline-start: var(--spacing-gutter);
+}
+
+.section::after {
+  inset-inline-end: var(--spacing-gutter);
+  scale: -1 1;
+}
+
+@media (min-width: 48rem) {
+  .network {
+    grid-template-columns: 29% 7% 28% 7% 29%;
+    grid-template-rows: 22% 12% repeat(3, 22%);
+    max-inline-size: 90rem;
+    block-size: clamp(26rem, 60svh, 41rem);
+  }
+
+  .card {
+    margin-block: 0;
+  }
+
+  .card[data-channel="email"] {
+    grid-area: 1 / 3 / 2 / 4;
+    /* All cards use the same width, including the centered card. */
+    inline-size: calc(100% * 29 / 28);
+    justify-self: center;
+  }
+
+  .card[data-channel="linkedin"] {
+    grid-area: 3 / 1;
+  }
+
+  .card[data-channel="github"] {
+    grid-area: 3 / 5;
+  }
+
+  .card[data-channel="whatsapp"] {
+    grid-area: 5 / 1;
+  }
+
+  .card[data-channel="instagram"] {
+    grid-area: 5 / 5;
+  }
+
+  .computer {
+    grid-area: 3 / 2 / 6 / 5;
+  }
+
+  .computer img {
+    inline-size: min(100%, 29vw, 26rem);
+    max-block-size: 100%;
+    object-fit: contain;
+  }
+
+  .wide {
+    display: block;
+  }
+
+  .stacked {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    transform-origin: left center;
+    transition:
+      background 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease,
+      transform 180ms ease;
+  }
+
+  @media (hover: hover) {
+    .card:hover {
+      transform: scale(1.015);
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .card[data-channel="email"] {
+      transform-origin: center bottom;
+    }
+
+    .card:is([data-channel="linkedin"], [data-channel="whatsapp"]) {
+      transform-origin: right center;
+    }
+  }
+
+  .trace {
+    transition:
+      stroke-width 180ms ease,
+      opacity 180ms ease;
+  }
+
+  .network:is([data-reveal-state="entering"], [data-reveal-state="revealed"])
+    .packet {
+    animation: transmit 4.8s linear infinite;
+  }
+
+  .connections > g:nth-of-type(even) .packet {
+    animation-delay: -1.8s;
+  }
+
+  .connections > g:nth-of-type(3n) .packet {
+    animation-delay: -3.1s;
+  }
+
+  .availability:is(
+      [data-reveal-state="entering"],
+      [data-reveal-state="revealed"]
+    )
+    .statusDot {
+    animation: pulse 2.8s ease-out infinite;
+  }
+}
+
+@keyframes transmit {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+
+  8%,
+  37% {
+    opacity: 0.85;
+  }
+
+  46%,
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+
+  25% {
+    box-shadow: 0 0 0 0.12rem
+      color-mix(in srgb, var(--primary) 33%, transparent);
+  }
+
+  65% {
+    box-shadow: 0 0 0 0.4rem transparent;
+  }
+}
