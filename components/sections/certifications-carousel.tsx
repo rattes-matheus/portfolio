@@ -114,6 +114,7 @@ export function CertificationsCarousel({
 
   return (
     <div
+      className={styles.carouselContent}
       role="group"
       aria-roledescription="carrossel"
       aria-label="Certificações"
@@ -162,6 +163,14 @@ export function CertificationsCarousel({
           }
         }}
       >
+        <Image
+          className={styles.guilloche}
+          src="/illustrations/Rosácea Circular em Linhas Douradas.png"
+          alt=""
+          width={1536}
+          height={1024}
+          sizes="(min-width: 64rem) 460px, 280px"
+        />
         {(count > 1 ? slideOffsets : [0]).map((offset) => {
           const slidePosition = position + offset;
           const entry = certifications[wrap(slidePosition, count)];
@@ -194,6 +203,26 @@ export function CertificationsCarousel({
         })}
       </div>
 
+      <div className={styles.barcode} aria-hidden="true">
+        <Image
+          src="/illustrations/Código de Barras Verde Florestal.png"
+          alt=""
+          width={2172}
+          height={724}
+          sizes="(min-width: 64rem) 185px, 120px"
+        />
+        <div className={styles.barcodeId}>
+          {certifications.map(({ id }, index) => (
+            <span
+              key={id}
+              className={styles.description}
+              aria-hidden={index !== selectedIndex}
+            >
+              CERT — {String(index + 1).padStart(3, "0")}
+            </span>
+          ))}
+        </div>
+      </div>
       <Container className={styles.details}>
         <div className={styles.copy}>
           {certifications.map((entry, index) => (

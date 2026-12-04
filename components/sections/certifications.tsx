@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import headingStyles from "@/components/ui/editorial-heading.module.css";
@@ -15,6 +16,29 @@ export function Certifications({ className }: { className: string }) {
       aria-labelledby="certificacoes-titulo"
       className={`${className} ${styles.section}`}
     >
+      <div className={styles.ornaments} aria-hidden="true">
+        <Image
+          className={styles.stamp}
+          src="/illustrations/Selo Vintage de Credencial Verificada.png"
+          alt=""
+          width={1536}
+          height={1024}
+          sizes="(min-width: 64rem) 240px, 140px"
+        />
+        <Image
+          className={styles.handwriting}
+          src="/illustrations/Continue aprendendo.png"
+          alt=""
+          width={2172}
+          height={724}
+          sizes="(min-width: 64rem) 240px, 140px"
+        />
+        <span className={styles.topCorners} />
+        <span className={styles.sideRules} />
+        <span className={styles.bottomCorners} />
+        <span className={styles.barcodeRule} />
+        <span className={styles.handwritingRule} />
+      </div>
       <Container className={styles.introContainer}>
         <ScrollReveal
           as="header"
