@@ -1,3 +1,6 @@
+"use client";
+
+import { useLanguage } from "@/components/providers/language-provider";
 import { ExternalLink } from "lucide-react";
 import Image from "next/image";
 import { Container } from "@/components/layout/container";
@@ -19,7 +22,11 @@ const desktopConnections = {
 };
 
 function ContactCard({ contact }: { contact: ContactEntry }) {
-  const { id, name, description, href } = contact;
+  const {
+    messages: { contact: copy },
+  } = useLanguage();
+  const { id, href } = contact;
+  const name = id === "email" ? copy.email : contact.name;
   const opensNewTab = href && !href.startsWith("mailto:");
   const content = (
     <>
@@ -28,8 +35,8 @@ function ContactCard({ contact }: { contact: ContactEntry }) {
       </span>
       <span className={styles.cardCopy}>
         <span className={styles.name}>{name}</span>
-        <span className={styles.description}>{description}</span>
-        {!href && <span className="sr-only">Link indisponível.</span>}
+        <span className={styles.description}>{copy.descriptions[id]}</span>
+        {!href && <span className="sr-only">{copy.unavailable}</span>}
       </span>
       <ExternalLink className={styles.externalIcon} aria-hidden="true" />
     </>
@@ -137,6 +144,9 @@ function ContactConnections({ stacked = false }: { stacked?: boolean }) {
 }
 
 export function Contact({ className }: { className: string }) {
+  const {
+    messages: { contact: copy },
+  } = useLanguage();
   return (
     <Section
       id="contato"
@@ -150,8 +160,8 @@ export function Contact({ className }: { className: string }) {
           distance={10}
         >
           <h2 id="contato-titulo" className={headingStyles.title}>
-            <span className={styles.titleLine}>Conecte-se</span> <br />
-            comigo
+            <span className={styles.titleLine}>{copy.titleFirst}</span> <br />
+            {copy.titleLast}
           </h2>
           <Image
             className={styles.stamp}
@@ -184,7 +194,7 @@ export function Contact({ className }: { className: string }) {
         <ScrollReveal className={styles.availability} direction="fade">
           <p>
             <span className={styles.statusDot} aria-hidden="true" />
-            Aberto a novas oportunidades
+            {copy.availability}
           </p>
         </ScrollReveal>
       </Container>

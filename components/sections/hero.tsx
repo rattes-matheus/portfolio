@@ -1,3 +1,6 @@
+"use client";
+
+import { useLanguage } from "@/components/providers/language-provider";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import {
   HeroCollage,
@@ -12,6 +15,9 @@ import { introduction } from "@/data/portfolio";
 import { HeroPortrait } from "./hero-portrait";
 
 export function Hero() {
+  const {
+    messages: { hero: copy },
+  } = useLanguage();
   return (
     <Section
       id="inicio"
@@ -50,7 +56,7 @@ export function Hero() {
         <ScrollReveal className="min-w-0 lg:col-start-1 lg:row-start-2 lg:translate-x-[clamp(-9rem,calc((80rem-100vw)/2),0rem)]">
           <p className="flex items-center gap-2 font-mono text-base text-secondary max-lg:justify-center">
             <span aria-hidden="true" className="size-2 shrink-0 bg-primary" />
-            {introduction.label}
+            {copy.label}
           </p>
           <h1
             id="apresentacao"
@@ -60,7 +66,7 @@ export function Hero() {
             <span className={`${styles.cursor} text-primary`}>.</span>
           </h1>
           <p className="mt-5 max-w-[32ch] font-editorial text-heading font-normal italic max-lg:mx-auto">
-            {introduction.subtitle}
+            {copy.subtitle}
           </p>
         </ScrollReveal>
 
@@ -78,11 +84,11 @@ export function Hero() {
           className="min-w-0 lg:col-start-1 lg:row-start-3 lg:translate-x-[clamp(-9rem,calc((80rem-100vw)/2),0rem)] min-[100rem]:w-[650px]"
         >
           <p className="max-w-reading font-mono text-lg text-secondary max-lg:mx-auto">
-            {introduction.description}
+            {copy.description}
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-3 font-mono max-lg:justify-center">
             <ButtonLink href="#projetos" size="lg">
-              {introduction.projectsLabel}
+              {copy.projectsLabel}
             </ButtonLink>
             <ButtonLink
               href={introduction.githubUrl}

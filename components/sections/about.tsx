@@ -1,3 +1,6 @@
+"use client";
+
+import { useLanguage } from "@/components/providers/language-provider";
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { Container } from "@/components/layout/container";
@@ -26,7 +29,7 @@ function JavaEditor() {
             </span>
             About.java
           </div>
-          <pre className={styles.code}>
+          <pre className={styles.code} lang="en">
             <code>
               <span className={styles.keyword}>public class</span>
               {" AboutMe {\n\n"}
@@ -53,6 +56,9 @@ function JavaEditor() {
 }
 
 export function About({ className }: { className: string }) {
+  const {
+    messages: { about: copy },
+  } = useLanguage();
   return (
     <Section
       id="sobre"
@@ -71,7 +77,7 @@ export function About({ className }: { className: string }) {
             direction="fade"
             delay={100}
           >
-            <span>SOBRE MIM</span>
+            <span>{copy.chapter}</span>
           </ScrollReveal>
           <div className={styles.content}>
             <div className={styles.intro}>
@@ -81,16 +87,16 @@ export function About({ className }: { className: string }) {
                 className={styles.title}
                 delay={300}
               >
-                Apaixonado por
+                {copy.titleFirst}
                 <br />
-                <em>tecnologia</em>
+                <em>{copy.titleLast}</em>
                 <span className={styles.dot} aria-hidden="true" />
               </ScrollReveal>
               <div className={styles.description}>
-                {about.paragraphs.map((paragraph, index) => (
+                {copy.paragraphs.map((paragraph, index) => (
                   <ScrollReveal
                     as="p"
-                    key={paragraph}
+                    key={index}
                     direction="fade"
                     delay={400 + index * 100}
                   >
@@ -101,14 +107,14 @@ export function About({ className }: { className: string }) {
               <ScrollReveal
                 className={styles.resume}
                 direction="fade"
-                delay={400 + about.paragraphs.length * 100}
+                delay={400 + copy.paragraphs.length * 100}
               >
                 {about.resumeHref ? (
                   <NavigationLink href={about.resumeHref}>
-                    Currículo <ArrowUpRight size={14} aria-hidden="true" />
+                    {copy.resume} <ArrowUpRight size={14} aria-hidden="true" />
                   </NavigationLink>
                 ) : (
-                  <span>Currículo em breve</span>
+                  <span>{copy.resumeSoon}</span>
                 )}
               </ScrollReveal>
             </div>
@@ -117,7 +123,7 @@ export function About({ className }: { className: string }) {
           <ScrollReveal
             className={styles.ornament}
             aria-hidden="true"
-            delay={500 + about.paragraphs.length * 100}
+            delay={500 + copy.paragraphs.length * 100}
           >
             <Image
               src="/illustrations/tux.png"

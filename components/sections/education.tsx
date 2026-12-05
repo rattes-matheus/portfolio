@@ -1,3 +1,6 @@
+"use client";
+
+import { useLanguage } from "@/components/providers/language-provider";
 import { ArrowRight, CalendarDays, GraduationCap } from "lucide-react";
 import Image from "next/image";
 import { Container } from "@/components/layout/container";
@@ -68,6 +71,9 @@ function EducationCard({
   entry: EducationEntry;
   academic?: boolean;
 }) {
+  const {
+    messages: { education: copy },
+  } = useLanguage();
   return (
     <DetailDialog
       label={entry.label}
@@ -105,14 +111,14 @@ function EducationCard({
             <Illustration src={entry.image} />
           </span>
           <span className={styles.action} aria-hidden="true">
-            {academic ? "Ler mais" : "Explorar"} <ArrowRight size={23} />
+            {academic ? copy.readMore : copy.explore} <ArrowRight size={23} />
           </span>
         </>
       }
     >
       <dl className={styles.details}>
         <div>
-          <dt>Áreas de conhecimento</dt>
+          <dt>{copy.areas}</dt>
           <dd>{entry.areas.join(" · ")}</dd>
         </div>
       </dl>
@@ -121,6 +127,9 @@ function EducationCard({
 }
 
 export function Education({ className }: { className: string }) {
+  const {
+    messages: { education: copy },
+  } = useLanguage();
   return (
     <Section
       id="formacao"
@@ -135,9 +144,10 @@ export function Education({ className }: { className: string }) {
             delay={75}
           >
             <h2 id="formacao-titulo" className={headingStyles.title}>
-              Formação<span>.</span>
+              {copy.title}
+              <span>.</span>
             </h2>
-            <p>Conhecimento e habilidades</p>
+            <p>{copy.subtitle}</p>
           </ScrollReveal>
           <EducationCircuit />
         </div>
@@ -151,20 +161,28 @@ export function Education({ className }: { className: string }) {
               delay={120}
             />
             <ScrollReveal delay={175}>
-              <EducationCard entry={academicEducation} academic />
+              <EducationCard
+                entry={{
+                  ...academicEducation,
+                  ...copy.entries[academicEducation.id],
+                }}
+                academic
+              />
             </ScrollReveal>
             <ScrollReveal
               className={`${styles.chapter} ${styles.researchChapter}`}
               direction="fade"
               delay={235}
             >
-              <h3>Experiência científica</h3>
+              <h3>{copy.research}</h3>
               <span className={styles.chapterTraces} aria-hidden="true" />
             </ScrollReveal>
             <div className={styles.research}>
               {scientificExperience.map((entry, index) => (
                 <ScrollReveal key={entry.id} delay={300 + index * 85}>
-                  <EducationCard entry={entry} />
+                  <EducationCard
+                    entry={{ ...entry, ...copy.entries[entry.id] }}
+                  />
                 </ScrollReveal>
               ))}
             </div>

@@ -117,6 +117,15 @@
     scroll-margin-top: 0;
   }
 
+  html[data-language-pending] > body {
+    visibility: hidden;
+  }
+
+  html[data-language-changing],
+  html[data-language-changing] dialog[data-portfolio-dialog] {
+    overflow-anchor: none;
+  }
+
   html:has(dialog[data-portfolio-dialog][open]) {
     overflow: hidden;
   }

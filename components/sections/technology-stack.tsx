@@ -1,3 +1,6 @@
+"use client";
+
+import { useLanguage } from "@/components/providers/language-provider";
 import Image from "next/image";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { technologies } from "@/data/technologies";
@@ -8,10 +11,13 @@ export function TechnologyStack({
 }: {
   headingClassName: string;
 }) {
+  const {
+    messages: { education: copy },
+  } = useLanguage();
   return (
     <section className={styles.stack} aria-labelledby="tecnologias-titulo">
       <ScrollReveal className={headingClassName} direction="fade" delay={105}>
-        <h3 id="tecnologias-titulo">Linguagens</h3>
+        <h3 id="tecnologias-titulo">{copy.languages}</h3>
       </ScrollReveal>
       <div className={styles.paperStack}>
         <ScrollReveal
@@ -37,7 +43,7 @@ export function TechnologyStack({
                 # Programming languages
               </p>
               <ul className={styles.list}>
-                {technologies.map(({ id, name, description, icon }, index) => (
+                {technologies.map(({ id, name, icon }, index) => (
                   <li key={id}>
                     <ScrollReveal delay={250 + index * 55} distance={7}>
                       <div className={styles.technology}>
@@ -46,7 +52,9 @@ export function TechnologyStack({
                         </span>
                         <div>
                           <p className={styles.name}>{name}</p>
-                          <p className={styles.description}>{description}</p>
+                          <p className={styles.description}>
+                            {copy.technologies[id]}
+                          </p>
                         </div>
                       </div>
                     </ScrollReveal>

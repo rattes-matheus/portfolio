@@ -82,9 +82,16 @@ main:has(> .section) {
   -webkit-touch-callout: none;
 }
 
-.document img {
+.document :is(img, .localizedCertificate) {
   object-fit: contain;
   pointer-events: none;
+}
+
+.localizedCertificate {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
 }
 
 .sideButton {
@@ -550,12 +557,12 @@ main:has(> .section) {
     opacity: 1;
   }
 
-  .document img {
+  .document :is(img, .localizedCertificate) {
     opacity: var(--opacity, 1);
   }
 
-  .document[data-offset="-2"] img,
-  .document[data-offset="2"] img {
+  .document[data-offset="-2"] :is(img, .localizedCertificate),
+  .document[data-offset="2"] :is(img, .localizedCertificate) {
     opacity: var(--side-opacity);
   }
 
@@ -595,7 +602,7 @@ main:has(> .section) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .document img {
+  .document :is(img, .localizedCertificate) {
     transition: opacity var(--coverflow-duration) ease;
   }
 

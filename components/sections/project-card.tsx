@@ -1,3 +1,5 @@
+import { useLanguage } from "@/components/providers/language-provider";
+import { interpolate } from "@/i18n/locale";
 import { ArrowRight, ArrowUpRight, Bus, Car, CodeXml } from "lucide-react";
 import Image from "next/image";
 import { Button, buttonClassName } from "@/components/ui/button";
@@ -12,6 +14,9 @@ import styles from "./projects.module.css";
 const illustrations = { car: Car, code: CodeXml, bus: Bus };
 
 function GitHubAction({ githubUrl }: Pick<Project, "githubUrl">) {
+  const {
+    messages: { projects: copy },
+  } = useLanguage();
   const content = (
     <>
       <svg
@@ -42,8 +47,8 @@ function GitHubAction({ githubUrl }: Pick<Project, "githubUrl">) {
     <Button
       disabled
       size="sm"
-      aria-label="GitHub indisponível"
-      title="Repositório indisponível"
+      aria-label={copy.githubUnavailable}
+      title={copy.repositoryUnavailable}
       className={styles.action}
     >
       {content}
@@ -58,6 +63,9 @@ export function ProjectCard({
   project: Project;
   visible: boolean;
 }) {
+  const {
+    messages: { projects: copy },
+  } = useLanguage();
   const Placeholder = illustrations[project.illustration];
 
   return (
@@ -69,13 +77,13 @@ export function ProjectCard({
       <h3 className={styles.projectTitle}>{project.title}</h3>
       <DetailDialog
         title={project.title}
-        label="Projeto"
+        label={copy.label}
         description={project.description}
         triggers={
           <>
             <DetailDialogTrigger
               className={styles.projectImage}
-              aria-label={`Ver detalhes de ${project.title}`}
+              aria-label={interpolate(copy.view, { name: project.title })}
             >
               {project.image ? (
                 <span className={styles.illustrationFrame}>
@@ -103,9 +111,11 @@ export function ProjectCard({
                   size: "sm",
                   className: styles.action,
                 })}
-                aria-label={`Detalhes de ${project.title}`}
+                aria-label={interpolate(copy.detailsFor, {
+                  name: project.title,
+                })}
               >
-                Detalhes <ArrowRight size={15} aria-hidden="true" />
+                {copy.details} <ArrowRight size={15} aria-hidden="true" />
               </DetailDialogTrigger>
             </div>
           </>
@@ -113,11 +123,11 @@ export function ProjectCard({
       >
         <dl className={styles.details}>
           <div>
-            <dt>Objetivos</dt>
+            <dt>{copy.objectives}</dt>
             <dd>{project.objectives.join(" · ")}</dd>
           </div>
           <div>
-            <dt>Tecnologias utilizadas</dt>
+            <dt>{copy.technologies}</dt>
             <dd>{project.technologies.join(" · ")}</dd>
           </div>
         </dl>

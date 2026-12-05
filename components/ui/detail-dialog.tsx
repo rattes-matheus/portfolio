@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "@/components/providers/language-provider";
 import { X } from "lucide-react";
 import {
   createContext,
@@ -10,6 +11,7 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react";
+import { LanguageToggle } from "./language-toggle";
 import styles from "./detail-dialog.module.css";
 
 type TriggerProps = {
@@ -52,6 +54,7 @@ export function DetailDialog({
   className?: string;
   children: ReactNode;
 } & DialogTriggers) {
+  const { messages } = useLanguage();
   const id = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
@@ -103,11 +106,14 @@ export function DetailDialog({
             ref={closeButton}
             type="button"
             className={styles.close}
-            aria-label="Fechar detalhes"
+            aria-label={messages.dialog.close}
             onClick={() => dialog.current?.close()}
           >
             <X size={22} aria-hidden="true" />
           </button>
+          <div className={styles.language}>
+            <LanguageToggle />
+          </div>
           <p className={styles.label}>{label}</p>
           <h3 id={`${id}-title`} className={styles.title}>
             {title}
@@ -117,8 +123,8 @@ export function DetailDialog({
             <p id={`${id}-description`}>{description}</p>
           ) : (
             <div id={`${id}-description`} className={styles.paragraphs}>
-              {description.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
+              {description.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
               ))}
             </div>
           )}

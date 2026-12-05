@@ -1,3 +1,4 @@
+import { LanguageToggle } from "@/components/ui/language-toggle";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { HeaderNavigation } from "./header-navigation";
 
@@ -9,6 +10,9 @@ export function Header() {
         className="pointer-events-none absolute inset-x-gutter top-1/2 hidden h-px bg-focus/35 lg:block"
       />
       <HeaderNavigation />
+      <div className="relative col-start-2 row-start-1 justify-self-center lg:col-start-1 lg:justify-self-start">
+        <LanguageToggle />
+      </div>
       <div className="relative col-start-3 row-start-1 justify-self-end">
         <ThemeToggle />
       </div>

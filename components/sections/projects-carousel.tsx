@@ -1,5 +1,7 @@
 "use client";
 
+import { useLanguage } from "@/components/providers/language-provider";
+import { interpolate } from "@/i18n/locale";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Image from "next/image";
 import {
@@ -38,6 +40,8 @@ export function ProjectsCarousel({
 }: {
   projects: readonly Project[];
 }) {
+  const { messages } = useLanguage();
+  const copy = messages.projects;
   const projectsPerGroup = useSyncExternalStore(
     subscribeToBreakpoints,
     getProjectsPerGroup,
@@ -92,8 +96,8 @@ export function ProjectsCarousel({
   return (
     <div
       role="group"
-      aria-roledescription="carrossel"
-      aria-label="Projetos em destaque"
+      aria-roledescription={messages.common.carousel}
+      aria-label={copy.carousel}
       onKeyDown={handleKeyDown}
     >
       <div className={`paper-texture ${styles.band}`}>
@@ -103,7 +107,7 @@ export function ProjectsCarousel({
               className={styles.arrow}
               variant="secondary"
               size="sm"
-              aria-label="Grupo anterior de projetos"
+              aria-label={copy.previous}
               aria-controls={trackId}
               aria-disabled={group === 0}
               onClick={() => goToGroup(group - 1)}
@@ -115,7 +119,7 @@ export function ProjectsCarousel({
               id={trackId}
               className={styles.viewport}
               role="group"
-              aria-label="Lista de projetos"
+              aria-label={copy.list}
               tabIndex={0}
               onPointerDown={(event) => {
                 suppressClick.current = false;
@@ -174,7 +178,7 @@ export function ProjectsCarousel({
               className={styles.arrow}
               variant="secondary"
               size="sm"
-              aria-label="Próximo grupo de projetos"
+              aria-label={copy.next}
               aria-controls={trackId}
               aria-disabled={group === groupCount - 1}
               onClick={() => goToGroup(group + 1)}
@@ -187,22 +191,22 @@ export function ProjectsCarousel({
       <Container className={styles.footer}>
         <span className={styles.footerDecorationLeft} aria-hidden="true">
           <Image
-             src="/illustrations/Ícone de Código com Linha Retro.png"
-             alt=""
-             width={400}
-             height={200}
+            src="/illustrations/Ícone de Código com Linha Retro.png"
+            alt=""
+            width={400}
+            height={200}
           />
         </span>
         <div
           className={styles.pagination}
           role="group"
-          aria-label="Grupos de projetos"
+          aria-label={copy.groups}
         >
           {Array.from({ length: groupCount }, (_, index) => (
             <button
               key={index}
               type="button"
-              aria-label={`Ir para o grupo ${index + 1}`}
+              aria-label={interpolate(copy.goToGroup, { group: index + 1 })}
               aria-controls={trackId}
               aria-current={group === index ? "true" : undefined}
               className={styles.dot}
@@ -212,8 +216,15 @@ export function ProjectsCarousel({
         </div>
         <p className="sr-only" role="status">
           {projectsPerGroup === 1
-            ? `Projeto ${first + 1} de ${projects.length}`
-            : `Projetos ${first + 1} a ${end} de ${projects.length}`}
+            ? interpolate(copy.singleStatus, {
+                first: first + 1,
+                total: projects.length,
+              })
+            : interpolate(copy.groupStatus, {
+                first: first + 1,
+                last: end,
+                total: projects.length,
+              })}
         </p>
         <span className={styles.footerDecoration} aria-hidden="true">
           <Image
@@ -221,7 +232,7 @@ export function ProjectsCarousel({
             alt=""
             width={200}
             height={200}
-        />
+          />
         </span>
       </Container>
     </div>

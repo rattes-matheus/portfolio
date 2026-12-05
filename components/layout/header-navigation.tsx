@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "@/components/providers/language-provider";
 import { Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
@@ -7,6 +8,9 @@ import { Button } from "@/components/ui/button";
 import { navigation } from "@/data/portfolio";
 
 export function HeaderNavigation() {
+  const {
+    messages: { navigation: copy },
+  } = useLanguage();
   const pathname = usePathname();
   const id = useId();
   const trigger = useRef<HTMLButtonElement>(null);
@@ -73,7 +77,7 @@ export function HeaderNavigation() {
         size="sm"
         variant="secondary"
         className="pointer-events-auto size-11 rounded-button shadow-paper lg:hidden"
-        aria-label={open ? "Fechar menu" : "Abrir menu"}
+        aria-label={open ? copy.close : copy.open}
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen(!open)}
@@ -86,17 +90,17 @@ export function HeaderNavigation() {
       </Button>
       <nav
         id={id}
-        aria-label="Navegação principal"
+        aria-label={copy.label}
         className={`pointer-events-auto mt-2 max-h-[calc(100dvh-5rem)] min-w-48 overflow-y-auto rounded-3xl border border-border bg-surface p-2.5 font-mono text-caption shadow-paper max-lg:absolute max-lg:top-full max-lg:left-0 lg:mt-0 lg:block lg:rounded-full ${open ? "block" : "hidden"}`}
       >
         <ul className="grid gap-1 lg:flex lg:items-center xl:gap-2">
-          {navigation.map(({ label, section, available }) => {
+          {navigation.map(({ section, available }) => {
             const active = pathname === "/" && section === activeSection;
             const itemClass =
               "flex min-h-11 items-center rounded-full px-4 lg:px-3 xl:px-4";
 
             return (
-              <li key={label}>
+              <li key={section}>
                 {available ? (
                   <a
                     href={`${pathname === "/" ? "" : "/"}#${section}`}
@@ -104,15 +108,15 @@ export function HeaderNavigation() {
                     onClick={open ? closeMenu : undefined}
                     className={`${itemClass} ${active ? "bg-primary text-on-primary hover:bg-primary-hover" : "hover:bg-surface-hover"}`}
                   >
-                    {label}
+                    {copy[section]}
                   </a>
                 ) : (
                   <span
                     aria-disabled="true"
                     className={`${itemClass} justify-between gap-2 text-secondary`}
                   >
-                    {label}
-                    <span className="lg:sr-only">Em breve</span>
+                    {copy[section]}
+                    <span className="lg:sr-only">{copy.soon}</span>
                   </span>
                 )}
               </li>

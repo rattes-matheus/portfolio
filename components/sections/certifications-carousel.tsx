@@ -1,5 +1,7 @@
 "use client";
 
+import { useLanguage } from "@/components/providers/language-provider";
+import { interpolate } from "@/i18n/locale";
 import Image from "next/image";
 import {
   useEffect,
@@ -14,6 +16,7 @@ import { buttonClassName } from "@/components/ui/button";
 import { ButtonLink } from "@/components/ui/button-link";
 import { DetailDialog } from "@/components/ui/detail-dialog";
 import type { Certification } from "@/data/certifications";
+import { CertificatePreview } from "./certificate-preview";
 import styles from "./certifications.module.css";
 
 const transitionDuration = 600;
@@ -38,6 +41,8 @@ export function CertificationsCarousel({
 }: {
   certifications: readonly Certification[];
 }) {
+  const { messages } = useLanguage();
+  const copy = messages.certifications;
   const [position, setPosition] = useState(0);
   const trackId = useId();
   const viewport = useRef<HTMLDivElement>(null);
@@ -116,8 +121,8 @@ export function CertificationsCarousel({
     <div
       className={styles.carouselContent}
       role="group"
-      aria-roledescription="carrossel"
-      aria-label="Certificações"
+      aria-roledescription={messages.common.carousel}
+      aria-label={copy.title}
       onKeyDown={handleKeyDown}
       style={
         { "--coverflow-duration": `${transitionDuration}ms` } as CSSProperties
@@ -128,7 +133,7 @@ export function CertificationsCarousel({
         id={trackId}
         className={styles.viewport}
         role="group"
-        aria-label="Documentos"
+        aria-label={copy.documents}
         tabIndex={0}
         onPointerDown={(event) => {
           suppressClick.current = false;
@@ -183,18 +188,15 @@ export function CertificationsCarousel({
               className={styles.document}
               aria-hidden={!isSide}
             >
-              <Image
-                src={entry.image}
-                alt=""
-                fill
-                unoptimized
-                draggable={false}
-              />
+              <CertificatePreview entry={entry} />
               {isSide && (
                 <button
                   type="button"
                   className={styles.sideButton}
-                  aria-label={`${offset < 0 ? "Anterior" : "Próximo"}: ${entry.name}`}
+                  aria-label={interpolate(
+                    offset < 0 ? copy.previous : copy.next,
+                    { name: entry.name },
+                  )}
                   onClick={() => navigate(slidePosition)}
                 />
               )}
@@ -240,26 +242,19 @@ export function CertificationsCarousel({
           <DetailDialog
             className={styles.documentDialog}
             title={selected.name}
-            label="Certificado"
+            label={copy.label}
             metadata={
               <p className={styles.modalMetadata}>{formatMetadata(selected)}</p>
             }
             description={selected.description}
-            trigger="Visualizar certificado"
+            trigger={copy.view}
             triggerClassName={buttonClassName({
               variant: "primary",
               size: "sm",
               className: styles.action,
             })}
           >
-            <Image
-              src={selected.image}
-              alt={`Certificado de ${selected.name}`}
-              width={1200}
-              height={800}
-              unoptimized
-              className={styles.original}
-            />
+            <CertificatePreview entry={selected} fullSize />
           </DetailDialog>
           {selected.verificationUrl && (
             <ButtonLink
@@ -269,7 +264,7 @@ export function CertificationsCarousel({
               size="sm"
               className={styles.action}
             >
-              Verificar credencial
+              {copy.verify}
             </ButtonLink>
           )}
         </div>
@@ -278,18 +273,21 @@ export function CertificationsCarousel({
             <p className={styles.counter} aria-hidden="true">
               {formatCount(selectedIndex + 1)} / {formatCount(count)}
             </p>
-            <p className={styles.swipeHint}>Arraste para navegar</p>
+            <p className={styles.swipeHint}>{copy.swipe}</p>
             <div
               className={styles.indicators}
               role="group"
-              aria-label="Selecionar certificado"
+              aria-label={copy.select}
             >
               {certifications.map((entry, index) => (
                 <button
                   key={entry.id}
                   type="button"
                   className={styles.indicator}
-                  aria-label={`Certificado ${index + 1}: ${entry.name}`}
+                  aria-label={interpolate(copy.indicator, {
+                    index: index + 1,
+                    name: entry.name,
+                  })}
                   aria-controls={trackId}
                   aria-current={index === selectedIndex ? "true" : undefined}
                   onClick={() => select(index)}
@@ -299,7 +297,11 @@ export function CertificationsCarousel({
           </>
         )}
         <p className="sr-only" role="status">
-          Certificado {selectedIndex + 1} de {count}: {selected.name}
+          {interpolate(copy.status, {
+            index: selectedIndex + 1,
+            total: count,
+            name: selected.name,
+          })}
         </p>
       </Container>
     </div>

@@ -1,3 +1,7 @@
+"use client";
+
+import { useLanguage } from "@/components/providers/language-provider";
+import { HeroArtworkCopy } from "./hero-artwork-copy";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import styles from "./hero-collage.module.css";
@@ -76,19 +80,34 @@ const illustrations = [
 ] as const;
 
 export function HeroCollage({ children }: { children: ReactNode }) {
+  const { locale, messages } = useLanguage();
+
   return (
     <div className={styles.collage}>
-      {illustrations.map(({ key, file, width, height, sizes }) => (
-        <Image
-          key={key}
-          src={`/illustrations/${file}`}
-          alt=""
-          width={width}
-          height={height}
-          sizes={sizes}
-          className={`${styles.asset} ${styles[key]}`}
-        />
-      ))}
+      {illustrations.map(({ key, file, width, height, sizes }) => {
+        const source = `/illustrations/${file}`;
+        const className = `${styles.asset} ${styles[key]}`;
+
+        return locale === "en" && (key === "note" || key === "terminal") ? (
+          <HeroArtworkCopy
+            key={key}
+            kind={key}
+            source={source}
+            className={className}
+            copy={messages.hero.artwork}
+          />
+        ) : (
+          <Image
+            key={key}
+            src={source}
+            alt=""
+            width={width}
+            height={height}
+            sizes={sizes}
+            className={className}
+          />
+        );
+      })}
       <div className={styles.portrait}>{children}</div>
     </div>
   );
