@@ -10,19 +10,18 @@ type Contact = {
   href: string | null;
 };
 
-// Use the full destination, including mailto: for an email address.
 export const contacts: readonly Contact[] = [
   {
     id: "email",
     name: "E-mail",
     description: "Envie uma mensagem.",
-    href: null,
+    href: "mailto:matheusrattes8@gmail.com",
   },
   {
     id: "linkedin",
     name: "LinkedIn",
     description: "Conecte-se profissionalmente.",
-    href: null,
+    href: "https://www.linkedin.com/in/matheus-rattes-9a4023379/",
   },
   {
     id: "github",
@@ -34,12 +33,12 @@ export const contacts: readonly Contact[] = [
     id: "whatsapp",
     name: "WhatsApp",
     description: "Converse diretamente.",
-    href: null,
+    href: "https://wa.me/5531975991126",
   },
   {
     id: "instagram",
     name: "Instagram",
     description: "Acompanhe meu dia a dia.",
-    href: null,
+    href: "https://www.instagram.com/rattes_matheus/",
   },
 ];

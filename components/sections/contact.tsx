@@ -12,7 +12,6 @@ type ContactEntry = (typeof contacts)[number];
 
 // Coordinates match the percentage tracks of the desktop grid in the CSS.
 const desktopConnections = {
-  email: { path: "M500 220V370", node: "500 220" },
   linkedin: { path: "M290 450C370 450 350 530 445 530", node: "290 450" },
   github: { path: "M710 450C630 450 650 530 555 530", node: "710 450" },
   whatsapp: { path: "M290 890C370 890 350 740 445 740", node: "290 890" },
@@ -21,6 +20,7 @@ const desktopConnections = {
 
 function ContactCard({ contact }: { contact: ContactEntry }) {
   const { id, name, description, href } = contact;
+  const opensNewTab = href && !href.startsWith("mailto:");
   const content = (
     <>
       <span className={styles.iconFrame}>
@@ -36,7 +36,13 @@ function ContactCard({ contact }: { contact: ContactEntry }) {
   );
 
   return href ? (
-    <a className={styles.card} data-channel={id} href={href}>
+    <a
+      className={styles.card}
+      data-channel={id}
+      href={href}
+      target={opensNewTab ? "_blank" : undefined}
+      rel={opensNewTab ? "noopener noreferrer" : undefined}
+    >
       {content}
     </a>
   ) : (
@@ -64,6 +70,43 @@ function Trace({ path }: { path: string }) {
   );
 }
 
+function Connection({
+  channel,
+  path,
+  node,
+}: {
+  channel: ContactEntry["id"];
+  path: string;
+  node: string;
+}) {
+  return (
+    <g data-channel={channel}>
+      <Trace path={path} />
+      <path
+        className={styles.node}
+        d={`M${node}h.01`}
+        vectorEffect="non-scaling-stroke"
+      />
+    </g>
+  );
+}
+
+function EmailConnection() {
+  return (
+    <svg
+      className={`${styles.connections} ${styles.wide} ${styles.emailConnection}`}
+      viewBox="0 0 1000 1000"
+      preserveAspectRatio="none"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <Connection channel="email" path="M500 0V1000" node="500 0" />
+    </svg>
+  );
+}
+
 function ContactConnections({ stacked = false }: { stacked?: boolean }) {
   return (
     <svg
@@ -79,20 +122,15 @@ function ContactConnections({ stacked = false }: { stacked?: boolean }) {
       {contacts.map(({ id }, index) => {
         // The mobile computer occupies 28% of the grid, followed by five equal rows.
         const rowCenter = 352 + index * 144;
-        const { path, node } = stacked
+        const connection = stacked
           ? { path: `M40 ${rowCenter}H80`, node: `80 ${rowCenter}` }
-          : desktopConnections[id];
+          : id === "email"
+            ? null
+            : desktopConnections[id];
 
-        return (
-          <g key={id} data-channel={id}>
-            <Trace path={path} />
-            <path
-              className={styles.node}
-              d={`M${node}h.01`}
-              vectorEffect="non-scaling-stroke"
-            />
-          </g>
-        );
+        return connection ? (
+          <Connection key={id} channel={id} {...connection} />
+        ) : null;
       })}
     </svg>
   );
@@ -106,15 +144,28 @@ export function Contact({ className }: { className: string }) {
       className={`${className} ${styles.section}`}
     >
       <Container className={styles.container}>
-        <ScrollReveal as="header" className={headingStyles.intro} distance={10}>
+        <ScrollReveal
+          as="header"
+          className={`${headingStyles.intro} ${styles.intro}`}
+          distance={10}
+        >
           <h2 id="contato-titulo" className={headingStyles.title}>
-            Conecte-se comigo
+            <span className={styles.titleLine}>Conecte-se</span> <br />
+            comigo
           </h2>
-          <div className={styles.headingRule} aria-hidden="true" />
+          <Image
+            className={styles.stamp}
+            src="/illustrations/Selo postal retrô com alienígena pixelado.png"
+            alt=""
+            width={1536}
+            height={1024}
+            sizes="(max-width: 47.99rem) 20vw, (max-width: 100rem) 17vw, 272px"
+          />
         </ScrollReveal>
 
         <ScrollReveal className={styles.network} direction="fade" delay={90}>
           <ContactConnections />
+          <EmailConnection />
           <ContactConnections stacked />
           <div className={styles.computer} aria-hidden="true">
             <Image
