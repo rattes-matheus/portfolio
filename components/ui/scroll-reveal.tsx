@@ -30,14 +30,11 @@ export function ScrollReveal({
 
   useEffect(() => {
     const element = target.current;
-    if (
-      !element ||
-      element.dataset.revealState === "revealed" ||
-      typeof IntersectionObserver === "undefined"
-    ) {
+    if (!element || typeof IntersectionObserver === "undefined") {
       return;
     }
 
+    const section = element.closest("section[id]");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     function finishIfReduced() {
@@ -55,21 +52,43 @@ export function ScrollReveal({
           return;
 
         if (element.dataset.revealState === "pending") {
-          element.dataset.revealState = reducedMotion.matches
-            ? "revealed"
-            : "entering";
+          element.dataset.revealStarted = "";
+          element.dataset.revealState =
+            reducedMotion.matches || element.matches(":focus-within")
+              ? "revealed"
+              : "entering";
         }
         observer.disconnect();
       },
       { threshold },
     );
 
+    // Observe individual thresholds again only after the whole section exits.
+    const sectionObserver = section
+      ? new IntersectionObserver(([entry]) => {
+          if (entry.isIntersecting) {
+            if (element.dataset.revealState === "pending") {
+              observer.observe(element);
+            }
+          } else {
+            observer.disconnect();
+            observer.takeRecords();
+            element.dataset.revealState = "pending";
+          }
+        })
+      : null;
+
     reducedMotion.addEventListener("change", finishIfReduced);
-    observer.observe(element);
-    element.dataset.revealState = "pending";
+    element.dataset.revealState ??= "pending";
+    if (section && sectionObserver) {
+      sectionObserver.observe(section);
+    } else {
+      observer.observe(element);
+    }
 
     return () => {
       reducedMotion.removeEventListener("change", finishIfReduced);
+      sectionObserver?.disconnect();
       observer.disconnect();
       if (element.dataset.revealState === "pending") {
         delete element.dataset.revealState;
@@ -103,6 +122,7 @@ export function ScrollReveal({
         onAnimationEnd?.(event);
       }}
       onFocusCapture={(event) => {
+        event.currentTarget.dataset.revealStarted = "";
         event.currentTarget.dataset.revealState = "revealed";
         onFocusCapture?.(event);
       }}

@@ -119,7 +119,14 @@
 
   html:has(dialog[data-portfolio-dialog][open]) {
     overflow: hidden;
-    scrollbar-gutter: stable;
+  }
+
+  * {
+    scrollbar-width: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
   }
 
   body {

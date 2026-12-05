@@ -412,8 +412,7 @@
       opacity 180ms ease;
   }
 
-  .network:is([data-reveal-state="entering"], [data-reveal-state="revealed"])
-    .packet {
+  .network[data-reveal-started] .packet {
     animation: transmit 4.8s linear infinite;
   }
 
@@ -427,11 +426,7 @@
     animation-delay: -3.1s;
   }
 
-  .availability:is(
-      [data-reveal-state="entering"],
-      [data-reveal-state="revealed"]
-    )
-    .statusDot {
+  .availability[data-reveal-started] .statusDot {
     animation: pulse 2.8s ease-out infinite;
   }
 }
