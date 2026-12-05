@@ -46,20 +46,20 @@ export function Hero() {
           01010010
         </span>
       </div>
-      <Container className="grid max-w-7xl! gap-6 lg:grid-cols-2 lg:grid-rows-[1fr_auto_auto_1fr_auto] lg:gap-x-10 xl:gap-x-16">
+      <Container className="grid max-w-7xl! gap-6 max-lg:text-center lg:grid-cols-2 lg:grid-rows-[1fr_auto_auto_1fr_auto] lg:gap-x-10 xl:gap-x-16">
         <ScrollReveal className="min-w-0 lg:col-start-1 lg:row-start-2 lg:translate-x-[clamp(-9rem,calc((80rem-100vw)/2),0rem)]">
-          <p className="flex items-center gap-2 font-mono text-base text-secondary">
+          <p className="flex items-center gap-2 font-mono text-base text-secondary max-lg:justify-center">
             <span aria-hidden="true" className="size-2 shrink-0 bg-primary" />
             {introduction.label}
           </p>
           <h1
             id="apresentacao"
-            className="mt-4 max-w-[9ch] font-editorial text-[clamp(3rem,2rem+6vw,9rem)] leading-[0.88] font-semibold tracking-tight italic"
+            className="mt-4 max-w-[9ch] font-editorial text-[clamp(3rem,2rem+6vw,9rem)] leading-[0.88] font-semibold tracking-tight italic max-lg:mx-auto"
           >
             {introduction.name}
             <span className={`${styles.cursor} text-primary`}>.</span>
           </h1>
-          <p className="mt-5 max-w-[32ch] font-editorial text-heading font-normal italic">
+          <p className="mt-5 max-w-[32ch] font-editorial text-heading font-normal italic max-lg:mx-auto">
             {introduction.subtitle}
           </p>
         </ScrollReveal>
@@ -77,10 +77,10 @@ export function Hero() {
           delay={200}
           className="min-w-0 lg:col-start-1 lg:row-start-3 lg:translate-x-[clamp(-9rem,calc((80rem-100vw)/2),0rem)] min-[100rem]:w-[650px]"
         >
-          <p className="max-w-reading font-mono text-lg text-secondary">
+          <p className="max-w-reading font-mono text-lg text-secondary max-lg:mx-auto">
             {introduction.description}
           </p>
-          <div className="mt-5 flex flex-wrap items-center gap-3 font-mono">
+          <div className="mt-5 flex flex-wrap items-center gap-3 font-mono max-lg:justify-center">
             <ButtonLink href="#projetos" size="lg">
               {introduction.projectsLabel}
             </ButtonLink>
@@ -98,7 +98,7 @@ export function Hero() {
           as="p"
           direction="fade"
           delay={300}
-          className="flex items-center gap-2 font-mono text-caption text-secondary lg:col-start-2 lg:row-start-5 lg:translate-x-[clamp(0rem,calc((100vw-84rem)/2),6rem)] lg:justify-center"
+          className="flex items-center justify-center gap-2 font-mono text-caption text-secondary lg:col-start-2 lg:row-start-5 lg:translate-x-[clamp(0rem,calc((100vw-84rem)/2),6rem)]"
         >
           <MapPin aria-hidden="true" size={16} /> {introduction.location}
         </ScrollReveal>

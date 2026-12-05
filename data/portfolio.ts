@@ -16,7 +16,7 @@ export const introduction = {
   name: "Matheus Rattes",
   subtitle: "Computação, segurança e infraestrutura.",
   description:
-    "Formado pela UFCI-MG em Redes de Comptadores, curioso em entender como as coisas funcionam e em constante busca por aprender, construir e experimentar",
+    "Formado pela UFCI-MG (antigo CEFET-MG) em Redes de Computadores, curioso em entender como as coisas funcionam e em constante busca por aprender, construir e experimentar",
   projectsLabel: "Conheça meu trabalho",
   githubUrl: "https://github.com/rattes-matheus",
   location: "Belo Horizonte, BR",

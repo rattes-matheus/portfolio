@@ -299,3 +299,22 @@
     align-content: start;
   }
 }
+
+@media (width < 64rem) {
+  .title {
+    text-align: center;
+  }
+
+  .editor {
+    min-height: auto;
+  }
+
+  .code {
+    padding-block-end: 1rem;
+  }
+
+  .stack::before,
+  .stack::after {
+    inset-block-end: -0.45rem;
+  }
+}

@@ -280,14 +280,29 @@
   }
 }
 
-@media (max-width: 39.999rem) {
-  .introDecoration,
-  .footerDecoration {
-    display: none;
+@media (width < 64rem) {
+  .introDecoration {
+    scale: 1.25;
+    transform-origin: left center;
   }
 
+  .footerDecoration,
+  .footerDecorationLeft {
+    display: none;
+  }
+}
+
+@media (max-width: 39.999rem) {
   .intro {
+    position: relative;
     justify-content: flex-end;
+  }
+
+  .introDecoration {
+    position: absolute;
+    inset-block-end: calc(1lh + 0.125rem);
+    inset-inline-start: 0;
+    transform-origin: left bottom;
   }
 }
 

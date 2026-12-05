@@ -60,7 +60,7 @@ export function HeaderNavigation() {
 
   return (
     <div
-      className="pointer-events-none fixed top-(--site-header-top) left-1/2 z-50 flex max-w-[calc(100%-2rem)] -translate-x-1/2 flex-col items-center"
+      className="pointer-events-none relative z-50 flex flex-col items-start max-lg:col-start-1 max-lg:row-start-1 max-lg:justify-self-start lg:fixed lg:top-(--site-header-top) lg:left-1/2 lg:max-w-[calc(100%-2rem)] lg:-translate-x-1/2 lg:items-center"
       onKeyDown={(event) => {
         if (open && event.key === "Escape") {
           event.preventDefault();
@@ -72,7 +72,7 @@ export function HeaderNavigation() {
         ref={trigger}
         size="sm"
         variant="secondary"
-        className="pointer-events-auto rounded-full! shadow-paper lg:hidden"
+        className="pointer-events-auto size-11 rounded-button shadow-paper lg:hidden"
         aria-label={open ? "Fechar menu" : "Abrir menu"}
         aria-expanded={open}
         aria-controls={id}
@@ -87,7 +87,7 @@ export function HeaderNavigation() {
       <nav
         id={id}
         aria-label="Navegação principal"
-        className={`pointer-events-auto mt-2 max-h-[calc(100dvh-5rem)] min-w-48 overflow-y-auto rounded-3xl border border-border bg-surface p-2.5 font-mono text-caption shadow-paper lg:mt-0 lg:block lg:rounded-full ${open ? "block" : "hidden"}`}
+        className={`pointer-events-auto mt-2 max-h-[calc(100dvh-5rem)] min-w-48 overflow-y-auto rounded-3xl border border-border bg-surface p-2.5 font-mono text-caption shadow-paper max-lg:absolute max-lg:top-full max-lg:left-0 lg:mt-0 lg:block lg:rounded-full ${open ? "block" : "hidden"}`}
       >
         <ul className="grid gap-1 lg:flex lg:items-center xl:gap-2">
           {navigation.map(({ label, section, available }) => {
