@@ -158,7 +158,7 @@
 
 @media (width < 64rem) {
   main:has(> #inicio) {
-    row-gap: 200px;
+    row-gap: 100px;
   }
 
   main > :is(#inicio, #sobre, #formacao, #projetos, #certificacoes, #contato) {
