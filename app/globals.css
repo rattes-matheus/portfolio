@@ -156,6 +156,29 @@
   }
 }
 
+@media (width < 64rem) {
+  main:has(> #inicio) {
+    row-gap: 200px;
+  }
+
+  main > :is(#inicio, #sobre, #formacao, #projetos, #certificacoes, #contato) {
+    min-block-size: 0;
+  }
+
+  main > :is(#inicio, #sobre, #formacao, #projetos, #certificacoes) {
+    padding-block-end: 1rem;
+  }
+
+  main > :is(#sobre, #formacao, #projetos, #certificacoes, #contato) {
+    padding-block-start: 1rem;
+    scroll-margin-block-start: var(--site-header-offset);
+  }
+
+  main > :is(#projetos, #contato) {
+    padding-block-start: 1.5rem;
+  }
+}
+
 @utility shadow-paper {
   box-shadow: 0 2px 6px var(--paper-shadow);
 }

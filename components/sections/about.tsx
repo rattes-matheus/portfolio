@@ -63,7 +63,7 @@ export function About({ className }: { className: string }) {
     <Section
       id="sobre"
       aria-labelledby="sobre-titulo"
-      className={`${className} flex min-h-dvh items-center pt-28! pb-6!`}
+      className={`${className} flex min-h-dvh items-center lg:pt-28! lg:pb-6!`}
     >
       <Container className="max-w-[120rem]!">
         <ScrollReveal

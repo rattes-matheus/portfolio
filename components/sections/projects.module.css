@@ -281,6 +281,10 @@
 }
 
 @media (width < 64rem) {
+  .footer {
+    min-block-size: 0;
+  }
+
   .introDecoration {
     scale: 1.25;
     transform-origin: left center;
