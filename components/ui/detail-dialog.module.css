@@ -44,14 +44,8 @@
   background-color: var(--surface-hover);
 }
 
-.language {
-  position: absolute;
-  inset-block-start: 0.65rem;
-  inset-inline-end: 3.65rem;
-}
-
 .label {
-  padding-inline-end: 7.5rem;
+  padding-inline-end: 3rem;
   color: var(--primary);
   font:
     500 0.83rem / 1.45 var(--font-geist-mono),

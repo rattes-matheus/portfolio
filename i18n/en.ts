@@ -15,8 +15,6 @@ export const en: Dictionary = {
     certificacoes: "Certifications",
     contato: "Contact",
     label: "Main navigation",
-    open: "Open menu",
-    close: "Close menu",
     soon: "Coming soon",
   },
   dialog: { close: "Close details" },
@@ -42,14 +40,17 @@ export const en: Dictionary = {
       "I’ve been fascinated by computing and how technology works since childhood. That curiosity led me to explore both hardware and software, from the physical components of a computer to the logic behind each program.",
       "Today, that curiosity drives my interest in software development, computer security, and network infrastructure. I’m looking for opportunities to learn and work in IT.",
     ],
-    resume: "Résumé",
-    resumeSoon: "Résumé coming soon",
+    resume: "Download CV",
   },
   education: {
     title: "Education",
     subtitle: "Knowledge and skills",
     research: "Research experience",
     languages: "Languages",
+    languagesFile: "languages.txt",
+    languagesComment: "Programming languages",
+    languagesPrompt: "always_learning",
+    languagesCaption: "KNOWLEDGE STACK",
     areas: "Areas of study",
     readMore: "Read more",
     explore: "Explore",
@@ -205,40 +206,56 @@ export const en: Dictionary = {
     previous: "Previous: {name}",
     next: "Next: {name}",
     label: "Certificate",
+    declaration: "Statement of participation",
     view: "View certificate",
-    previewAlt: "Certificate for {name}",
-    verify: "Verify credential",
+    viewDeclaration: "View statement",
+    openPdf: "Open original PDF",
+    previewAlt: "Document preview: {name}",
+    hours: "Course hours: {hours}",
     swipe: "Swipe to browse",
-    select: "Select a certificate",
-    indicator: "Certificate {index}: {name}",
-    status: "Certificate {index} of {total}: {name}",
-    sample: "Illustrative sample",
-    issuer: "Issuing institution",
+    select: "Select a document",
+    indicator: "Document {index}: {name}",
+    status: "Document {index} of {total}: {name}",
     entries: {
-      "fundamentos-de-redes": {
-        name: "Networking Fundamentals",
+      "programacao-101": {
+        name: "Programming 101",
+        institution:
+          "Federal University of Minas Gerais (UFMG) — Institute of Exact Sciences",
+        date: "July 27–31, 2026",
         description:
-          "Covers the TCP/IP and OSI models, IP addressing, and common local network protocols. The goal is to interpret network traffic and diagnose basic connectivity issues.",
+          "This introductory university extension course broadened my computing knowledge and strengthened my foundation in software development.",
       },
-      "seguranca-da-informacao": {
-        name: "Information Security",
+      "ic-estatistica-e-dados": {
+        name: "Student Research in Statistics and Data",
+        institution: "CEFET-MG",
+        date: "March 2025 to February 2026",
+        modality: "Volunteer student research",
         description:
-          "Covers confidentiality, integrity, and availability. Introduces access controls, risk identification, and practices for protecting information.",
+          "I took part in a student research project analyzing the profiles of applicants to CEFET-MG’s technical high school programs. The experience helped me develop skills in scientific research, data analysis, and statistical interpretation.",
       },
-      "administracao-linux": {
-        name: "Linux Administration",
+      "ic-seguranca-rop-e-ia": {
+        name: "Student Research in Security, ROP, and Artificial Intelligence",
+        institution:
+          "Federal University of Science and Innovation of Minas Gerais (UFCI-MG)",
+        date: "March 2026 to February 2027",
+        modality: "Volunteer student research",
+        status: "In progress",
         description:
-          "Covers terminal use, user and permissions management, and service configuration. The goal is to prepare for routine Linux system administration.",
+          "I participate in a research project on using large language models (LLMs) to assist with Return-Oriented Programming (ROP) chain synthesis. The project focuses on semantic analysis of gadget side effects and the study of software security.",
       },
-      "infraestrutura-em-nuvem": {
-        name: "Cloud Infrastructure",
+      "introducao-a-ciberseguranca": {
+        name: "Introduction to Cybersecurity",
+        institution: "Cisco Networking Academy / CEFET-MG",
+        date: "Completed March 29, 2026",
         description:
-          "Introduces cloud compute, storage, and networking. Covers resource provisioning and how to assess security and availability requirements.",
+          "This introductory course from Cisco Networking Academy helped me build a foundation in information security and understand the basics of protecting digital systems and information.",
       },
-      "introducao-a-ciencia-de-dados": {
-        name: "Introduction to Data Science",
+      "introducao-a-stl": {
+        name: "Introduction to the C++ Standard Template Library",
+        institution: "Spring School of the SBC Programming Marathon",
+        date: "2024 edition, certificate issued October 27, 2025",
         description:
-          "Covers data preparation, exploration, and visualization. The goal is to formulate questions and communicate findings from basic analyses.",
+          "I took this introduction to the C++ Standard Template Library (STL) during the Spring School of the SBC Programming Marathon, where I strengthened my programming and computational problem-solving skills.",
       },
     },
   },

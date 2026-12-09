@@ -82,16 +82,13 @@ main:has(> .section) {
   -webkit-touch-callout: none;
 }
 
-.document :is(img, .localizedCertificate) {
+.document img {
   object-fit: contain;
+  background-color: light-dark(
+    color-mix(in srgb, white 85%, var(--surface)),
+    color-mix(in srgb, var(--surface) 75%, white)
+  );
   pointer-events: none;
-}
-
-.localizedCertificate {
-  position: absolute;
-  inset: 0;
-  inline-size: 100%;
-  block-size: 100%;
 }
 
 .sideButton {
@@ -294,6 +291,10 @@ main:has(> .section) {
   font-size: var(--text-caption);
 }
 
+.pdfLink {
+  justify-self: center;
+}
+
 .original {
   display: block;
   inline-size: auto;
@@ -303,12 +304,6 @@ main:has(> .section) {
   margin-block-start: 0.5rem;
   margin-inline: auto;
   object-fit: contain;
-}
-
-@media (max-width: 39.999rem) {
-  .actions[data-has-verification="true"] {
-    min-block-size: 6rem;
-  }
 }
 
 @media (min-width: 40rem) {
@@ -557,12 +552,12 @@ main:has(> .section) {
     opacity: 1;
   }
 
-  .document :is(img, .localizedCertificate) {
+  .document img {
     opacity: var(--opacity, 1);
   }
 
-  .document[data-offset="-2"] :is(img, .localizedCertificate),
-  .document[data-offset="2"] :is(img, .localizedCertificate) {
+  .document[data-offset="-2"] img,
+  .document[data-offset="2"] img {
     opacity: var(--side-opacity);
   }
 
@@ -602,7 +597,7 @@ main:has(> .section) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .document :is(img, .localizedCertificate) {
+  .document img {
     transition: opacity var(--coverflow-duration) ease;
   }
 

@@ -11,7 +11,6 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react";
-import { LanguageToggle } from "./language-toggle";
 import styles from "./detail-dialog.module.css";
 
 type TriggerProps = {
@@ -111,9 +110,6 @@ export function DetailDialog({
           >
             <X size={22} aria-hidden="true" />
           </button>
-          <div className={styles.language}>
-            <LanguageToggle />
-          </div>
           <p className={styles.label}>{label}</p>
           <h3 id={`${id}-title`} className={styles.title}>
             {title}

@@ -1,11 +1,11 @@
 "use client";
 
 import { useLanguage } from "@/components/providers/language-provider";
-import { ArrowUpRight } from "lucide-react";
+import { Download } from "lucide-react";
 import Image from "next/image";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
-import { NavigationLink } from "@/components/ui/navigation-link";
+import { ButtonLink } from "@/components/ui/button-link";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { about } from "@/data/portfolio";
 import styles from "./about.module.css";
@@ -109,13 +109,14 @@ export function About({ className }: { className: string }) {
                 direction="fade"
                 delay={400 + copy.paragraphs.length * 100}
               >
-                {about.resumeHref ? (
-                  <NavigationLink href={about.resumeHref}>
-                    {copy.resume} <ArrowUpRight size={14} aria-hidden="true" />
-                  </NavigationLink>
-                ) : (
-                  <span>{copy.resumeSoon}</span>
-                )}
+                <ButtonLink
+                  size="sm"
+                  href={`/certifications/${about.resumeFileName}`}
+                  download={about.resumeFileName}
+                >
+                  {copy.resume}{" "}
+                  <Download size={15} aria-hidden="true" className="shrink-0" />
+                </ButtonLink>
               </ScrollReveal>
             </div>
             <JavaEditor />

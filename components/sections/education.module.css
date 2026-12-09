@@ -373,6 +373,20 @@
   justify-items: center;
 }
 
+@media (width > 66rem) {
+  .section {
+    padding-block-start: calc(var(--site-header-offset) + 0.5rem);
+  }
+
+  .circuit {
+    margin-inline-end: 2.05rem;
+  }
+
+  .mosaic {
+    inset-block-end: 1.5rem;
+  }
+}
+
 @media (max-width: 66rem) {
   .intro {
     margin-inline: auto;

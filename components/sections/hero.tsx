@@ -9,8 +9,11 @@ import {
 import styles from "@/components/decorative/hero-collage.module.css";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
+import { useMobileLayout } from "@/components/layout/use-mobile-layout";
 import { ButtonLink } from "@/components/ui/button-link";
+import { LanguageToggle } from "@/components/ui/language-toggle";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { introduction } from "@/data/portfolio";
 import { HeroPortrait } from "./hero-portrait";
 
@@ -18,6 +21,7 @@ export function Hero() {
   const {
     messages: { hero: copy },
   } = useLanguage();
+  const isMobile = useMobileLayout();
   return (
     <Section
       id="inicio"
@@ -45,7 +49,7 @@ export function Hero() {
       </div>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-8 left-[65%] hidden gap-x-24 font-mono text-base text-primary/80 xl:flex"
+        className="pointer-events-none absolute right-gutter bottom-8 hidden font-mono text-base whitespace-nowrap text-primary/80 xl:block"
       >
         <span>
           01101101 01100001 01110100 01101000 01100101 01110101 01110011
@@ -54,10 +58,18 @@ export function Hero() {
       </div>
       <Container className="grid max-w-7xl! gap-6 max-lg:text-center lg:grid-cols-2 lg:grid-rows-[1fr_auto_auto_1fr_auto] lg:gap-x-10 xl:gap-x-16">
         <ScrollReveal className="min-w-0 lg:col-start-1 lg:row-start-2 lg:translate-x-[clamp(-9rem,calc((80rem-100vw)/2),0rem)]">
-          <p className="flex items-center gap-2 font-mono text-base text-secondary max-lg:justify-center">
-            <span aria-hidden="true" className="size-2 shrink-0 bg-primary" />
-            {copy.label}
-          </p>
+          <div className="grid grid-cols-[minmax(5rem,1fr)_minmax(0,max-content)_minmax(5rem,1fr)] items-center max-lg:-mx-gutter max-lg:px-[clamp(0.25rem,calc(20vw-4.25rem),var(--spacing-gutter))] lg:contents">
+            {isMobile && (
+              <div className="col-start-1 row-start-1 flex h-0 items-center gap-1 lg:hidden">
+                <LanguageToggle compact />
+                <ThemeToggle compact />
+              </div>
+            )}
+            <p className="flex items-center gap-2 font-mono text-base text-secondary max-lg:col-start-2 max-lg:row-start-1 max-lg:justify-center">
+              <span aria-hidden="true" className="size-2 shrink-0 bg-primary" />
+              {copy.label}
+            </p>
+          </div>
           <h1
             id="apresentacao"
             className="mt-4 max-w-[9ch] font-editorial text-[clamp(3rem,2rem+6vw,9rem)] leading-[0.88] font-semibold tracking-tight italic max-lg:mx-auto"
@@ -81,7 +93,7 @@ export function Hero() {
 
         <ScrollReveal
           delay={200}
-          className="min-w-0 lg:col-start-1 lg:row-start-3 lg:translate-x-[clamp(-9rem,calc((80rem-100vw)/2),0rem)] min-[100rem]:w-[650px]"
+          className="min-w-0 max-lg:mt-3.5 lg:col-start-1 lg:row-start-3 lg:translate-x-[clamp(-9rem,calc((80rem-100vw)/2),0rem)] min-[100rem]:w-[650px]"
         >
           <p className="max-w-reading font-mono text-lg text-secondary max-lg:mx-auto">
             {copy.description}

@@ -58,6 +58,15 @@
   );
 }
 
+@media (max-width: 39.999rem) {
+  .stamp {
+    --stamp-width: min(24vw, 7rem);
+    --stamp-inset-right: 0.125rem;
+
+    align-self: center;
+  }
+}
+
 .network {
   --computer-width: min(100%, 16rem);
   --computer-offset-block: 0rem;

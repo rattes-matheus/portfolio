@@ -294,15 +294,12 @@
 
 @media (max-width: 39.999rem) {
   .intro {
-    position: relative;
-    justify-content: flex-end;
+    justify-content: center;
+    text-align: center;
   }
 
   .introDecoration {
-    position: absolute;
-    inset-block-end: calc(1lh + 0.125rem);
-    inset-inline-start: 0;
-    transform-origin: left bottom;
+    display: none;
   }
 }
 

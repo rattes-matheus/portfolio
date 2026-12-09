@@ -15,8 +15,6 @@ export const ptBR = {
     certificacoes: "Certificações",
     contato: "Contato",
     label: "Navegação principal",
-    open: "Abrir menu",
-    close: "Fechar menu",
     soon: "Em breve",
   },
   dialog: {
@@ -44,8 +42,7 @@ export const ptBR = {
     chapter: "SOBRE MIM",
     titleFirst: "Apaixonado por",
     titleLast: "tecnologia",
-    resume: "Currículo",
-    resumeSoon: "Currículo em breve",
+    resume: "Baixar currículo",
   },
   education: {
     entries: {
@@ -108,6 +105,10 @@ export const ptBR = {
     subtitle: "Conhecimento e habilidades",
     research: "Experiência científica",
     languages: "Linguagens",
+    languagesFile: "linguagens.txt",
+    languagesComment: "Linguagens de programação",
+    languagesPrompt: "sempre_aprendendo",
+    languagesCaption: "CONHECIMENTOS",
     areas: "Áreas de conhecimento",
     readMore: "Ler mais",
     explore: "Explorar",
@@ -201,48 +202,64 @@ export const ptBR = {
     repositoryUnavailable: "Repositório indisponível",
   },
   certifications: {
-    entries: {
-      "fundamentos-de-redes": {
-        name: "Fundamentos de Redes",
-        description:
-          "Apresenta os modelos TCP/IP e OSI, o endereçamento IP e os protocolos mais usados em redes locais. O objetivo é interpretar o tráfego e diagnosticar problemas básicos de conectividade.",
-      },
-      "seguranca-da-informacao": {
-        name: "Segurança da Informação",
-        description:
-          "Aborda os princípios de confidencialidade, integridade e disponibilidade. A certificação introduz práticas de controle de acesso, identificação de riscos e proteção de informações.",
-      },
-      "administracao-linux": {
-        name: "Administração Linux",
-        description:
-          "Apresenta o uso do terminal, o gerenciamento de usuários e permissões e a configuração de serviços. O objetivo é preparar para tarefas rotineiras de administração de sistemas Linux.",
-      },
-      "infraestrutura-em-nuvem": {
-        name: "Infraestrutura em Nuvem",
-        description:
-          "Introduz os serviços de computação, armazenamento e rede em nuvem. A certificação explora como provisionar recursos e avaliar requisitos de segurança e disponibilidade.",
-      },
-      "introducao-a-ciencia-de-dados": {
-        name: "Introdução à Ciência de Dados",
-        description:
-          "Aborda a preparação, a exploração e a visualização de dados. O objetivo é formular perguntas e comunicar conclusões a partir de análises simples.",
-      },
-    },
     title: "Certificações",
     subtitle: "Conhecimentos, conquistas e aprendizado contínuo.",
     documents: "Documentos",
     previous: "Anterior: {name}",
     next: "Próximo: {name}",
     label: "Certificado",
+    declaration: "Declaração de participação",
     view: "Visualizar certificado",
-    previewAlt: "Certificado de {name}",
-    verify: "Verificar credencial",
+    viewDeclaration: "Visualizar declaração",
+    openPdf: "Abrir PDF original",
+    previewAlt: "Prévia do documento: {name}",
+    hours: "Carga horária: {hours} horas",
     swipe: "Arraste para navegar",
-    select: "Selecionar certificado",
-    indicator: "Certificado {index}: {name}",
-    status: "Certificado {index} de {total}: {name}",
-    sample: "Modelo ilustrativo",
-    issuer: "Instituição emissora",
+    select: "Selecionar documento",
+    indicator: "Documento {index}: {name}",
+    status: "Documento {index} de {total}: {name}",
+    entries: {
+      "programacao-101": {
+        name: "Programação 101",
+        institution:
+          "Universidade Federal de Minas Gerais (UFMG) — Instituto de Ciências Exatas",
+        date: "27 a 31 de julho de 2026",
+        description:
+          "Curso de extensão voltado à introdução à programação, proporcionando uma oportunidade de ampliar meus conhecimentos na área da computação e fortalecer minha formação em desenvolvimento de software.",
+      },
+      "ic-estatistica-e-dados": {
+        name: "Iniciação Científica em Estatística e Dados",
+        institution: "CEFET-MG",
+        date: "Março de 2025 a fevereiro de 2026",
+        modality: "Iniciação Científica Voluntária",
+        description:
+          "Participação em um projeto de iniciação científica dedicado à análise do perfil dos candidatos ao ensino médio técnico do CEFET-MG. A experiência contribuiu para o desenvolvimento de habilidades em pesquisa científica, análise de dados e interpretação de informações estatísticas.",
+      },
+      "ic-seguranca-rop-e-ia": {
+        name: "Iniciação Científica em Segurança, ROP e Inteligência Artificial",
+        institution:
+          "Universidade Federal de Ciência e Inovação de Minas Gerais (UFCI-MG)",
+        date: "Março de 2026 a fevereiro de 2027",
+        modality: "Iniciação Científica Voluntária",
+        status: "Em andamento",
+        description:
+          "Participação em um projeto de pesquisa voltado à síntese de cadeias Return-Oriented Programming (ROP) assistida por modelos de linguagem (LLMs), com foco na análise semântica dos efeitos colaterais de gadgets e no estudo da segurança de software.",
+      },
+      "introducao-a-ciberseguranca": {
+        name: "Introdução à Cibersegurança",
+        institution: "Cisco Networking Academy / CEFET-MG",
+        date: "Conclusão em 29 de março de 2026",
+        description:
+          "Curso introdutório de cibersegurança oferecido por meio do programa Cisco Networking Academy, contribuindo para minha formação na área de segurança da informação e para a compreensão dos fundamentos da proteção de sistemas e informações digitais.",
+      },
+      "introducao-a-stl": {
+        name: "Introdução ao C++ Standard Template Library",
+        institution: "Escola de Primavera da Maratona SBC de Programação",
+        date: "Edição de 2024, certificado emitido em 27 de outubro de 2025",
+        description:
+          "Curso dedicado à introdução à Standard Template Library (STL) da linguagem C++, realizado durante a Escola de Primavera da Maratona SBC de Programação, contribuindo para o aprimoramento dos meus conhecimentos em programação e resolução de problemas computacionais.",
+      },
+    },
   },
   contact: {
     descriptions: {

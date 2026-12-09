@@ -169,7 +169,7 @@ export function Contact({ className }: { className: string }) {
             alt=""
             width={1536}
             height={1024}
-            sizes="(max-width: 47.99rem) 20vw, (max-width: 100rem) 17vw, 272px"
+            sizes="(max-width: 39.999rem) min(24vw, 112px), (max-width: 47.99rem) 20vw, (max-width: 100rem) 17vw, 272px"
           />
         </ScrollReveal>
 

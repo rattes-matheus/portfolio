@@ -13,7 +13,6 @@ import {
 } from "react";
 import { Container } from "@/components/layout/container";
 import { buttonClassName } from "@/components/ui/button";
-import { ButtonLink } from "@/components/ui/button-link";
 import { DetailDialog } from "@/components/ui/detail-dialog";
 import type { Certification } from "@/data/certifications";
 import { CertificatePreview } from "./certificate-preview";
@@ -28,12 +27,6 @@ function wrap(index: number, count: number) {
 
 function formatCount(value: number) {
   return String(value).padStart(2, "0");
-}
-
-function formatMetadata({ institution, year, hours }: Certification) {
-  return [institution, year, hours == null ? null : `${hours}h`]
-    .filter((value) => value != null)
-    .join(" · ");
 }
 
 export function CertificationsCarousel({
@@ -55,7 +48,15 @@ export function CertificationsCarousel({
   const count = certifications.length;
   const selectedIndex = wrap(position, count);
   const selected = certifications[selectedIndex];
-  const hasVerification = certifications.some((entry) => entry.verificationUrl);
+  const metadata = [
+    selected.institution,
+    selected.date,
+    selected.hours && interpolate(copy.hours, { hours: selected.hours }),
+    selected.modality,
+    selected.status,
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
@@ -214,13 +215,14 @@ export function CertificationsCarousel({
           sizes="(min-width: 64rem) 185px, 120px"
         />
         <div className={styles.barcodeId}>
-          {certifications.map(({ id }, index) => (
+          {certifications.map(({ id, declaration }, index) => (
             <span
               key={id}
               className={styles.description}
               aria-hidden={index !== selectedIndex}
             >
-              CERT — {String(index + 1).padStart(3, "0")}
+              {declaration ? "DOC" : "CERT"} —{" "}
+              {String(index + 1).padStart(3, "0")}
             </span>
           ))}
         </div>
@@ -234,39 +236,41 @@ export function CertificationsCarousel({
               aria-hidden={index !== selectedIndex}
             >
               <h3>{entry.name}</h3>
-              <p>{formatMetadata(entry)}</p>
+              <p>
+                {entry.institution} · {entry.year}
+                {entry.hours && ` · ${entry.hours}h`}
+              </p>
             </div>
           ))}
         </div>
-        <div className={styles.actions} data-has-verification={hasVerification}>
+        <div className={styles.actions}>
           <DetailDialog
             className={styles.documentDialog}
             title={selected.name}
-            label={copy.label}
-            metadata={
-              <p className={styles.modalMetadata}>{formatMetadata(selected)}</p>
-            }
+            label={selected.declaration ? copy.declaration : copy.label}
+            metadata={<p className={styles.modalMetadata}>{metadata}</p>}
             description={selected.description}
-            trigger={copy.view}
+            trigger={selected.declaration ? copy.viewDeclaration : copy.view}
             triggerClassName={buttonClassName({
               variant: "primary",
               size: "sm",
               className: styles.action,
             })}
           >
+            <a
+              href={`/certifications/${encodeURIComponent(selected.pdf)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonClassName({
+                variant: "secondary",
+                size: "sm",
+                className: styles.pdfLink,
+              })}
+            >
+              {copy.openPdf}
+            </a>
             <CertificatePreview entry={selected} fullSize />
           </DetailDialog>
-          {selected.verificationUrl && (
-            <ButtonLink
-              href={selected.verificationUrl}
-              target="_blank"
-              variant="secondary"
-              size="sm"
-              className={styles.action}
-            >
-              {copy.verify}
-            </ButtonLink>
-          )}
         </div>
         {count > 1 && (
           <>

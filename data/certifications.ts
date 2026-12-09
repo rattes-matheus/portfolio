@@ -1,52 +1,56 @@
-export type Certification = {
-  id: string;
-  name: string;
-  institution: string;
-  description: string;
-  year: number;
-  hours?: number;
-  image: string;
-  verificationUrl?: string;
-  placeholder?: boolean;
-};
-
-// Dados e imagens provisórios. Substitua cada registro pelos dados oficiais
-// e retire placeholder quando a imagem for substituída pelo documento oficial.
 export const certifications = [
   {
-    id: "fundamentos-de-redes",
-    placeholder: true,
+    id: "programacao-101",
+    pdf: "certificado - 23_11_2026 19_52.pdf",
+    width: 2400,
+    height: 1696,
     year: 2026,
-    image: "/certifications/fundamentos-de-redes.webp",
+    hours: 20,
   },
   {
-    id: "seguranca-da-informacao",
-    placeholder: true,
+    id: "ic-estatistica-e-dados",
+    pdf: "CERTIFICADO_BOLSISTA_DPPG_20242005975.pdf",
+    width: 2400,
+    height: 1696,
     year: 2026,
-    hours: 40,
-    image: "/certifications/seguranca-da-informacao.webp",
   },
   {
-    id: "administracao-linux",
-    placeholder: true,
-    year: 2025,
-    hours: 32,
-    image: "/certifications/administracao-linux.webp",
+    id: "ic-seguranca-rop-e-ia",
+    pdf: "DECLARAÇÃO_BOLSISTA_DPPG_20242005975 (2).pdf",
+    width: 1696,
+    height: 1140,
+    year: 2026,
+    declaration: true,
   },
   {
-    id: "infraestrutura-em-nuvem",
-    placeholder: true,
-    year: 2025,
-    hours: 24,
-    image: "/certifications/infraestrutura-em-nuvem.webp",
+    id: "introducao-a-ciberseguranca",
+    pdf: "Introduction_to_Cybersecurity_certificate_matheusrattes8-gmail-com_6ec83b6a-52c0-4a3b-b955-1d08dadc4f21.pdf",
+    width: 2400,
+    height: 1626,
+    year: 2026,
   },
   {
-    id: "introducao-a-ciencia-de-dados",
-    placeholder: true,
+    id: "introducao-a-stl",
+    pdf: "Matheus Felipe Martins Rattes.pdf",
+    width: 2400,
+    height: 1698,
     year: 2024,
-    image: "/certifications/introducao-a-ciencia-de-dados.webp",
+    hours: 30,
   },
-] as const satisfies readonly (Omit<
-  Certification,
-  "name" | "institution" | "description"
-> & { institution?: string })[];
+] as const;
+
+export type Certification = {
+  id: (typeof certifications)[number]["id"];
+  pdf: string;
+  width: number;
+  height: number;
+  year: number;
+  hours?: number;
+  declaration?: boolean;
+  name: string;
+  institution: string;
+  date: string;
+  modality?: string;
+  status?: string;
+  description: string;
+};

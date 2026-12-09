@@ -75,6 +75,7 @@
   display: grid;
   max-width: 60ch;
   gap: 1rem;
+  text-align: justify;
   color: var(--secondary);
   font-family: var(--font-fraunces), Georgia, serif;
   font-size: clamp(1rem, 1.2vw, 1.25rem);
@@ -82,21 +83,15 @@
 
 .resume {
   width: fit-content;
-  margin-top: clamp(1.25rem, 3vw, 2.5rem);
-  padding-top: 0.45rem;
-  border-top: 1px solid var(--border);
-  font-size: 0.8125rem;
+  margin-top: clamp(1.5rem, 3.5vw, 2.75rem);
 }
 
-.resume a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4em;
-  padding-inline-end: 2.5rem;
-}
-
-.resume a:hover {
-  text-decoration: underline;
+@media (width >= 64rem) {
+  .resume > a {
+    min-block-size: 3.1625rem;
+    padding-block: 0.4375rem;
+    padding-inline: 1.5rem;
+  }
 }
 
 .figure {
@@ -301,6 +296,10 @@
 }
 
 @media (width < 64rem) {
+  .resume {
+    margin-inline: auto;
+  }
+
   .title {
     text-align: center;
   }

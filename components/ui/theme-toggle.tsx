@@ -11,7 +11,7 @@ const subscribe = () => () => {};
 const getClientSnapshot = () => true;
 const getServerSnapshot = () => false;
 
-export function ThemeToggle() {
+export function ThemeToggle({ compact = false }: { compact?: boolean }) {
   const { messages } = useLanguage();
   const { resolvedTheme, setTheme } = useTheme();
   const mounted = useSyncExternalStore(
@@ -23,6 +23,7 @@ export function ThemeToggle() {
 
   return (
     <PreferenceSwitch
+      compact={compact ? "theme" : undefined}
       label={messages.preferences.darkTheme}
       checked={isDark}
       disabled={!mounted}

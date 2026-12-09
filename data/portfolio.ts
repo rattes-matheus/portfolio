@@ -31,4 +31,6 @@ export const introduction = {
   location: "Belo Horizonte, BR",
 };
 
-export const about: { resumeHref?: string } = {};
+export const about = {
+  resumeFileName: "Matheus_Rattes_Curriculo.pdf",
+};

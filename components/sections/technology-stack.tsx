@@ -36,12 +36,10 @@ export function TechnologyStack({
                 <span />
                 <span />
               </span>
-              <span>languages.txt</span>
+              <span>{copy.languagesFile}</span>
             </div>
             <div className={styles.fileBody}>
-              <p className={styles.comment} lang="en">
-                # Programming languages
-              </p>
+              <p className={styles.comment}># {copy.languagesComment}</p>
               <ul className={styles.list}>
                 {technologies.map(({ id, name, icon }, index) => (
                   <li key={id}>
@@ -61,16 +59,15 @@ export function TechnologyStack({
                   </li>
                 ))}
               </ul>
-              <p className={styles.prompt} lang="en">
-                &gt; always_learning<span className={styles.cursor}>_</span>
+              <p className={styles.prompt}>
+                &gt; {copy.languagesPrompt}
+                <span className={styles.cursor}>_</span>
               </p>
             </div>
           </div>
         </ScrollReveal>
       </div>
-      <p className={styles.caption} lang="en">
-        KNOWLEDGE STACK
-      </p>
+      <p className={styles.caption}>{copy.languagesCaption}</p>
     </section>
   );
 }

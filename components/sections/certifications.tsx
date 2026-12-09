@@ -16,7 +16,6 @@ export function Certifications({ className }: { className: string }) {
   } = useLanguage();
   const localizedCertifications = certifications.map(
     (entry): Certification => ({
-      institution: copy.issuer,
       ...entry,
       ...copy.entries[entry.id],
     }),
