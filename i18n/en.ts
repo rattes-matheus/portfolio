@@ -197,6 +197,24 @@ export const en: Dictionary = {
           "Containerized runtime.",
         ],
       },
+      medusa: {
+        title: "Medusa - Brute Force Attack",
+        summary:
+          "A hands-on Santander Bootcamp lab on network service security and protection against unauthorized access.",
+        description: [
+          "A hands-on cybersecurity project developed during DIO’s Santander Bootcamp – Cybersecurity from Zero to Practice, using Kali Linux and Metasploitable 2 in a controlled virtual environment.",
+          "The project covers network service reconnaissance, authentication auditing, vulnerability analysis, and the study of brute-force techniques. It also explores ways to prevent and protect against unauthorized access.",
+        ],
+        objectives: [
+          "Assess authentication security in network services.",
+          "Study ways to prevent unauthorized access.",
+        ],
+        features: [
+          "Network service reconnaissance.",
+          "Authentication auditing and vulnerability analysis.",
+          "Study of brute-force techniques in a controlled virtual environment.",
+        ],
+      },
     },
   },
   certifications: {

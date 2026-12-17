@@ -181,6 +181,24 @@ export const ptBR = {
         ],
         docker: "Docker e Docker Compose",
       },
+      medusa: {
+        title: "Medusa - Ataque de Brute Force",
+        summary:
+          "Laboratório prático do Bootcamp Santander sobre segurança de serviços de rede e proteção contra acessos indevidos.",
+        description: [
+          "Projeto prático de cibersegurança desenvolvido durante o Bootcamp Santander – Cibersegurança do Zero à Prática, da DIO, utilizando Kali Linux e Metasploitable 2 em um ambiente virtual controlado.",
+          "O projeto aborda reconhecimento de serviços de rede, auditoria de autenticação, análise de vulnerabilidades e estudo de técnicas de força bruta, explorando também medidas de prevenção e proteção contra acessos indevidos.",
+        ],
+        objectives: [
+          "Avaliar a segurança da autenticação em serviços de rede.",
+          "Estudar medidas de prevenção contra acessos indevidos.",
+        ],
+        features: [
+          "Reconhecimento de serviços de rede.",
+          "Auditoria de autenticação e análise de vulnerabilidades.",
+          "Estudo de técnicas de força bruta em ambiente virtual controlado.",
+        ],
+      },
     },
     title: "Projetos",
     subtitle: "Aplicações, pesquisas e experimentos",

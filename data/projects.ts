@@ -44,4 +44,19 @@ export const projects = [
       "PostgreSQL",
     ],
   },
+  {
+    id: "medusa",
+    title: "Medusa - Ataque de Brute Force",
+    illustration: "code",
+    image: "/images/medusa.png",
+    githubUrl: "https://github.com/rattes-matheus/medusa_bruteforce",
+    technologies: [
+      "Kali Linux",
+      "Medusa",
+      "Nmap",
+      "Metasploitable 2",
+      "VirtualBox",
+      "Enum4linux",
+    ],
+  },
 ] as const;

@@ -158,6 +158,10 @@
   --illustration-scale: 1.057;
 }
 
+.project[data-project="medusa"] {
+  --illustration-position: center 90%;
+}
+
 .placeholderIcon {
   inline-size: clamp(3rem, 27%, 7rem);
   block-size: auto;
