@@ -215,6 +215,21 @@ export const en: Dictionary = {
           "Study of brute-force techniques in a controlled virtual environment.",
         ],
       },
+      "malware-attacks": {
+        summary:
+          "A Santander Bootcamp project on ransomware, keyloggers, and ways to protect against them.",
+        description: [
+          "An educational cybersecurity project developed during the Santander Bootcamp to study malware, including ransomware and keyloggers, in a controlled environment.",
+          "The project explores cryptography, information security, and how digital threats behave, with a focus on understanding the risks and how to prevent and protect against them.",
+        ],
+        objectives: [
+          "Understand how malware behaves and study ways to prevent and protect against it.",
+        ],
+        features: [
+          "Study of ransomware and keyloggers in a controlled environment.",
+          "Cryptography and information security concepts.",
+        ],
+      },
     },
   },
   certifications: {

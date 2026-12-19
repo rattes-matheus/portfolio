@@ -199,6 +199,21 @@ export const ptBR = {
           "Estudo de técnicas de força bruta em ambiente virtual controlado.",
         ],
       },
+      "malware-attacks": {
+        summary:
+          "Projeto do Bootcamp Santander sobre ransomware, keyloggers e estratégias de proteção.",
+        description: [
+          "Projeto educacional de cibersegurança desenvolvido durante o Bootcamp Santander, voltado ao estudo de malwares, como ransomware e keylogger, em ambiente controlado.",
+          "O projeto explora conceitos de criptografia, segurança da informação e comportamento de ameaças digitais, com foco na compreensão dos riscos e das estratégias de prevenção e proteção.",
+        ],
+        objectives: [
+          "Compreender o comportamento de malwares e estudar estratégias de prevenção e proteção.",
+        ],
+        features: [
+          "Estudo de ransomware e keyloggers em ambiente controlado.",
+          "Conceitos de criptografia e segurança da informação.",
+        ],
+      },
     },
     title: "Projetos",
     subtitle: "Aplicações, pesquisas e experimentos",

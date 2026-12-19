@@ -59,4 +59,18 @@ export const projects = [
       "Enum4linux",
     ],
   },
+  {
+    id: "malware-attacks",
+    title: "Malware Attacks",
+    illustration: "code",
+    image: "/images/malware-attacks.png",
+    githubUrl: "https://github.com/rattes-matheus/malwares_bootcamp",
+    technologies: [
+      "Python",
+      "Cryptography",
+      "Pynput",
+      "Linux",
+      "Cibersegurança",
+    ],
+  },
 ] as const;
